@@ -122,8 +122,7 @@ the live mod folder. To release:
    `node --test` on it in a temporary worktree, and moves local `main`. It pushes
    nothing.
 3. Run `git push origin main`, then the `gh release create` command the script prints.
-   That command asks for an Announcements discussion, so GitHub Discussions must be on
-   for the repository first; it is off on a new fork.
+   That command opens a discussion in the Announcements category.
 
 Community Mods publishes the original repository, not this fork. Pushing `main` here
 ships nothing to players until the fork has its own Community Mods entry.
