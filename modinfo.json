@@ -1,6 +1,6 @@
 {
-  "identifier": "pa.mla.unit.replicate",
-  "display_name": "Replicate",
+  "identifier": "pa.mla.unit.replicate-dev",
+  "display_name": "Replicate DEV",
   "description": "Adds a small, robot faction.",
   "author": "Bot, Taiga, Bill",
   "signature": "not yet implemented",
