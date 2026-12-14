@@ -1,30 +1,20 @@
- {
-	"identifier": "pa.mla.unit.replicate",
-	"display_name": "Replicate",
-	"description": "Adds a small, robot faction.",
-	"author": "Bot, Taiga, Bill",
-	"signature": "not yet implemented",
-	"forum": "https://steamcommunity.com/app/386070/discussions/0/4518883363848096990",
-	"priority": 100,
-	"icon": "https://raw.githubusercontent.com/BotWhan/Replicate-Faction/main/icon.png",
-	"titansOnly": true,
-	"category": [
-	 "titans",
-   	 "in-game",
-   	 "server",
-  	 "unit",
-   	 "expansion"
-	],
-	"scenes": {
-		"shared_build": [
-			"coui://ui/mods/pa.mla.unit.replicate/shared_build.js"
-		],
-		"icon_atlas": [
-			"coui://ui/mods/pa.mla.unit.replicate/icon_atlas.js"
-		]
-	},
-	"context": "server",
-	"date": "2024-07-22",
-	"build": "120799",
-	"version": "0.5"
+{
+  "identifier": "pa.mla.unit.replicate",
+  "display_name": "Replicate",
+  "description": "Adds a small, robot faction.",
+  "author": "Bot, Taiga, Bill",
+  "signature": "not yet implemented",
+  "forum": "https://steamcommunity.com/app/386070/discussions/0/4518883363848096990",
+  "priority": 100,
+  "icon": "https://raw.githubusercontent.com/BotWhan/Replicate-Faction/main/icon.png",
+  "titansOnly": true,
+  "category": ["titans", "in-game", "server", "unit", "expansion"],
+  "scenes": {
+    "shared_build": ["coui://ui/mods/pa.mla.unit.replicate/shared_build.js"],
+    "icon_atlas": ["coui://ui/mods/pa.mla.unit.replicate/icon_atlas.js"]
+  },
+  "context": "server",
+  "date": "2024-07-22",
+  "build": "120799",
+  "version": "0.5"
 }
