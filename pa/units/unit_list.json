@@ -208,6 +208,7 @@
     "/pa/units/addon/gatling_tank/gatling_tank.json",
     "/pa/units/addon/factory_1/factory_1.json",
     "/pa/units/addon/r_grug/r_grug.json",
+    "/pa/units/addon/r_grug_combat/r_grug_combat.json",
 
     "/pa/units/addon/r_mine/r_mine.json",
     "/pa/units/addon/r_radar/r_radar.json",
