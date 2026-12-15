@@ -211,6 +211,7 @@
 
     "/pa/units/commanders/replicate_commander_1/replicate_commander_1.json",
     "/pa/units/addon/factory_1/factory_1.json",
+    "/pa/units/addon/factory_1_ai/factory_1_ai.json",
     "/pa/units/addon/r_grug/r_grug.json",
     "/pa/units/addon/r_grug_combat/r_grug_combat.json",
 

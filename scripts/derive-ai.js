@@ -22,7 +22,9 @@ const FACTORY = "Structure & Factory & Custom5";
 
 const UNIT_MAP = {
   ReplicateCommander: { unit_types: "Commander & Custom5" },
-  ReplicateFactory: { spec_id: "/pa/units/addon/factory_1/factory_1.json" },
+  ReplicateFactory: {
+    spec_id: "/pa/units/addon/factory_1_ai/factory_1_ai.json",
+  },
   ReplicateGrug: { spec_id: "/pa/units/addon/r_grug/r_grug.json" },
   ReplicateCombatGrug: {
     spec_id: "/pa/units/addon/r_grug_combat/r_grug_combat.json",

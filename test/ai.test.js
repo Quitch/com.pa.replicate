@@ -15,7 +15,7 @@ const AI = path.join(REPO, "pa", "ai");
 const COMMANDER =
   "/pa/units/commanders/replicate_commander_1/replicate_commander_1.json";
 const COMBAT_GRUG = "/pa/units/addon/r_grug_combat/r_grug_combat.json";
-const FACTORY = "/pa/units/addon/factory_1/factory_1.json";
+const FACTORY = "/pa/units/addon/factory_1_ai/factory_1_ai.json";
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const spec = (specPath) => readJson(path.join(REPO, specPath.slice(1)));

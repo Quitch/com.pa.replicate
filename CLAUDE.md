@@ -28,8 +28,12 @@ is one.
   base-game unit carries `UNITTYPE_Custom58`, and the faction's builders build
   `Custom5` units only, so neither side can build the other's units.
   - `factory_1/`: the factory. It needs a metal spot, produces metal and energy, and
-    builds Grugs and Combat Grugs. It is the faction's only economy structure. It has
-    no build order of its own: `docs/ai.md` says why the original's was removed.
+    builds Grugs and Combat Grugs. It is the faction's only economy structure. From
+    the moment it is complete it repeats a Grug order of its own.
+  - `factory_1_ai/`: the AI's factory. It is `factory_1` without the repeating Grug
+    order, and it has no build bar slot: only the AI builds it. `docs/ai.md` says why.
+    It is a whole copy, not a `base_spec` child, so change it with `factory_1`:
+    `test/units.test.js` fails if the two differ in anything else.
   - `r_grug/`: the Grug, an amphibious bot that fights and builds every structure.
   - `r_grug_combat/`: the Combat Grug, the AI's army unit. It is the Grug (`base_spec`)
     without `UNITTYPE_Fabber` and `UNITTYPE_Construction`. It has no build bar slot on
