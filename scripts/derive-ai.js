@@ -394,6 +394,9 @@ function deriveAll(media) {
 // output, would still ship and load.
 function removeUnwritten(files, check) {
   const found = [];
+  if (!fs.existsSync(OUT)) {
+    return found;
+  }
   for (const file of fs.readdirSync(OUT, { recursive: true })) {
     const relative = file.split(path.sep).join("/");
     if (relative.endsWith(".json") && !Object.hasOwn(files, relative)) {
