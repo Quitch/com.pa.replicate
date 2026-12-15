@@ -13,6 +13,8 @@
         0,
         { row: 2, column: 0 },
       ],
+      "/pa/units/addon/r_mine/r_mine.json": ["build", 0, { row: 1, column: 0 }],
+      "/pa/units/addon/r_wall/r_wall.json": ["build", 0, { row: 1, column: 1 }],
       "/pa/units/addon/r_turret_1/r_turret_1.json": [
         "build",
         0,

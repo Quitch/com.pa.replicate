@@ -7,6 +7,7 @@
 - A factory no longer builds Grugs by itself. Order Grugs from it as from any other factory
 - A Pelican can carry a Grug
 - The build bar tabs for Replicate units have names
+- The Land Mine and the Wall have build bar slots
 
 ## v0.5 - 2024-07-22
 
