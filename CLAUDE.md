@@ -126,6 +126,13 @@ loading PA with the mod enabled and playing a skirmish, and say in the commit me
 what was observed. This checkout is the live `-dev` mod folder when it sits in PA's
 `server_mods` directory.
 
+## Known problems
+
+- A factory on a deep-water metal spot is visible and produces, but each Grug it builds
+  stops at the factory's edge, just under the surface, and the next ones pile up on the
+  same point (seen at 4 of 5 water sites on Pacific, build 124751). A site close to the
+  shore worked. A second `model` entry for `WL_WaterSurface` changed nothing. Not fixed.
+
 ## Release flow
 
 Work happens on `develop`, the default branch. `main` carries releases, tagged
