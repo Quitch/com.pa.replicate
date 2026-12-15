@@ -87,10 +87,24 @@ const dropTests = (entry, match) => {
     group.filter((condition) => !match(condition))
   );
 };
+// Fails when nothing matches, so a game patch that renames the test is caught. The
+// replacement is a condition, or a function of the condition it replaces.
 const swapTest = (entry, match, replacement) => {
+  let swapped = 0;
   entry.build_conditions = entry.build_conditions.map((group) =>
-    group.map((condition) => (match(condition) ? replacement : condition))
+    group.map((condition) => {
+      if (!match(condition)) {
+        return condition;
+      }
+      swapped += 1;
+      return typeof replacement === "function"
+        ? replacement(condition)
+        : replacement;
+    })
   );
+  if (swapped === 0) {
+    throw new Error(entry.name + " has no test to swap");
+  }
 };
 
 // Adds keys after the named key, where the base game's entries hold them.
@@ -199,11 +213,7 @@ const PLAN = {
             condition.test_type === "UnitCountInBase" &&
             condition.unit_type_string0 ===
               "Structure & (EnergyProduction | Factory)",
-          test("UnitCountInBase", {
-            unit_type_string0: "Structure & (EnergyProduction | Factory)",
-            compare0: ">=",
-            value0: 2,
-          })
+          (condition) => ({ ...condition, value0: 2 })
         );
       },
     ],
