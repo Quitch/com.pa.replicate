@@ -1,8 +1,7 @@
 "use strict";
 // npm run derive:ai [-- --check] [-- --media=<path to the game's media folder>]
 // Writes the Replicate AI files under pa/ai/ from the TITANS AI files in the base game
-// install and from Penchant AI's Minelayer entries (scripts/ai-sources/). Each Replicate
-// entry is one source entry with the edits in PLAN below, so a re-run after a game
+// install. Each Replicate entry is one source entry with the edits in PLAN below, so a re-run after a game
 // patch shows what the patch changed. --check writes nothing and fails if a file on
 // disk differs from what would be written. docs/ai.md explains each edit.
 const fs = require("node:fs");
@@ -15,7 +14,6 @@ const DEFAULT_MEDIA =
 // above media. Change it when a re-run on a newer build is committed.
 const SOURCE_BUILD = "124753";
 const OUT = path.join(REPO, "pa", "ai");
-const PENCHANT = "penchant:";
 
 // Replicate's units carry Custom5 in place of the base game's Custom58.
 const FACTORY = "Structure & Factory & Custom5";
@@ -43,7 +41,6 @@ const UNIT_MAP = {
   ReplicateTeleporter: {
     spec_id: "/pa/units/addon/r_teleporter/r_teleporter.json",
   },
-  ReplicateLandMine: { spec_id: "/pa/units/addon/r_mine/r_mine.json" },
 };
 
 // Source unit-map key -> Replicate key. A builder with no entry here is dropped: the
@@ -65,7 +62,6 @@ const KEYS = {
   BasicRadar: "ReplicateRadar",
   LongRangeArtillery: "ReplicateArtillery",
   Teleporter: "ReplicateTeleporter",
-  LandMine: "ReplicateLandMine",
 };
 
 // Source unit-type expression -> Replicate expression, wherever it appears.
@@ -76,9 +72,6 @@ const TYPES = {
   "(Factory & Construction) - Orbital - NukeDefense - Nuke - SelfDestruct":
     FACTORY,
   "Structure & MetalProduction": FACTORY,
-  // Penchant lays mines at bases with no factory. Every Replicate base has one.
-  "Structure & (Factory | Teleporter) - Artillery": "Structure & Teleporter",
-  "Structure - Factory - CombatFabBuild": "Structure - CombatFabBuild",
 };
 
 const KEY_FIELDS = { CanFindPlaceToBuild: true, CanAffordPotentialDrain: true };
@@ -88,11 +81,6 @@ const test = (testType, fields) => ({ test_type: testType, ...fields });
 const isTest = (testType, string0) => (condition) =>
   condition.test_type === testType &&
   (string0 === undefined || condition.string0 === string0);
-const dropTests = (entry, match) => {
-  entry.build_conditions = entry.build_conditions.map((group) =>
-    group.filter((condition) => !match(condition))
-  );
-};
 const swapTest = (entry, match, replacement) => {
   entry.build_conditions = entry.build_conditions.map((group) =>
     group.map((condition) => (match(condition) ? replacement : condition))
@@ -105,17 +93,12 @@ const desireEnergy = (entry) => {
   swapTest(entry, isTest("DesireMetal"), test("DesireEnergy"));
   entry.priority -= 1;
 };
-const oneAtATime = (entry) => {
-  entry.instance_count = 1;
-  entry.shared_instance_count = "ReplicateLandMine";
-};
 
 const ECONOMY = "fabber_builds/fabber_economy_builds.json";
 const DEFENSE = "fabber_builds/fabber_defense_builds.json";
 const INTEL = "fabber_builds/fabber_intel_builds.json";
 const MISC = "fabber_builds/fabber_misc_builds.json";
 const LAND = "factory_builds/factory_land_builds.json";
-const MINES = PENCHANT + "penchant_fabber_minelayer.json";
 
 // [source file, source entry, Replicate name suffix, edit].
 const PLAN = {
@@ -227,26 +210,6 @@ const PLAN = {
     [MISC, "Teleporter - Not Alone", "Teleporter - Not Alone"],
     [MISC, "Teleport Fabber To Planet", "Teleport Fabber To Planet"],
   ],
-  "fabber_builds/replicate/minelayer.json": [
-    [
-      MINES,
-      "Minelayer - Basic Mine Defense - Field",
-      "Land Mine - Field",
-      (entry) => {
-        dropTests(entry, isTest("HasPersonalityTag", "Minelayer"));
-        oneAtATime(entry);
-      },
-    ],
-    [
-      MINES,
-      "Minelayer - Basic Mine Defense - Mex",
-      "Land Mine - Factory",
-      (entry) => {
-        dropTests(entry, isTest("HasPersonalityTag", "Minelayer"));
-        oneAtATime(entry);
-      },
-    ],
-  ],
   "factory_builds/replicate/factory_land_builds.json": [
     [
       LAND,
@@ -287,13 +250,11 @@ function loadSources(media) {
   const cache = new Map();
   const read = (file) => {
     if (!cache.has(file)) {
-      const candidates = file.startsWith(PENCHANT)
-        ? [path.join(__dirname, "ai-sources", file.slice(PENCHANT.length))]
-        : // TITANS loads the pa_ex1 copy of a path where there is one.
-          [
-            path.join(media, "pa_ex1", "ai", file),
-            path.join(media, "pa", "ai", file),
-          ];
+      // TITANS loads the pa_ex1 copy of a path where there is one.
+      const candidates = [
+        path.join(media, "pa_ex1", "ai", file),
+        path.join(media, "pa", "ai", file),
+      ];
       const found = candidates.find((candidate) => fs.existsSync(candidate));
       if (!found) {
         throw new Error("no source file " + file + " under " + media);

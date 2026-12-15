@@ -32,7 +32,7 @@ is one.
   no `scenes`: the mod ships no scripts.
 - `pa/ai/`: the AI's files for the faction: a unit map, fabber builds, and factory
   builds, in files and folders named `replicate`. `scripts/derive-ai.js` writes every
-  one of them from the base game's AI files and Penchant AI's mine entries, so do not
+  one of them from the base game's AI files, so do not
   edit one by hand: change the script. [`docs/ai.md`](docs/ai.md) explains the design
   and each edit; read it before touching the AI. There are no platoon files: the base
   game's land platoons take Combat Grugs.
@@ -192,5 +192,4 @@ MIT. `LICENSE` carries the original's copyright line (2024 BotWhan) and this for
 (2026 Quitch); the MIT licence requires the original notice in every copy, and the
 Combat Grug and the AI factory are made from Replicate's files, so keep
 both. `THIRD-PARTY-NOTICES.md` ships with the mod as well. It lists the files made from
-the base game's files and from Penchant AI's, with Penchant AI's copyright line and
-licence text. Change it with any change to where those files come from.
+the base game's files. Change it with any change to where those files come from.
