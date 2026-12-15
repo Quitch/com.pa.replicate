@@ -332,6 +332,31 @@ function mapTypes(value) {
   return Object.hasOwn(TYPES, value) ? TYPES[value] : value;
 }
 
+function mapBuilders(builders, name) {
+  const mapped = [
+    ...new Set(
+      builders
+        .filter((builder) => Object.hasOwn(KEYS, builder))
+        .map((builder) => KEYS[builder])
+    ),
+  ];
+  if (!mapped.length) {
+    throw new Error(name + ": no Replicate builder");
+  }
+  return mapped;
+}
+
+function mapCondition(condition, name) {
+  if (KEY_FIELDS[condition.test_type]) {
+    condition.string0 = mapKey(condition.string0, name);
+  }
+  for (const field of TYPE_FIELDS) {
+    if (condition[field] !== undefined) {
+      condition[field] = mapTypes(condition[field]);
+    }
+  }
+}
+
 function derive(sources, [file, sourceName, suffix, edit]) {
   const entry = sources.entry(file, sourceName);
   if (edit) {
@@ -343,28 +368,10 @@ function derive(sources, [file, sourceName, suffix, edit]) {
     entry.to_build = mapKey(entry.to_build, name);
   }
   if (entry.builders) {
-    entry.builders = [
-      ...new Set(
-        entry.builders
-          .filter((builder) => Object.hasOwn(KEYS, builder))
-          .map((builder) => KEYS[builder])
-      ),
-    ];
-    if (!entry.builders.length) {
-      throw new Error(name + ": no Replicate builder");
-    }
+    entry.builders = mapBuilders(entry.builders, name);
   }
-  for (const group of entry.build_conditions || []) {
-    for (const condition of group) {
-      if (KEY_FIELDS[condition.test_type]) {
-        condition.string0 = mapKey(condition.string0, name);
-      }
-      for (const field of TYPE_FIELDS) {
-        if (condition[field] !== undefined) {
-          condition[field] = mapTypes(condition[field]);
-        }
-      }
-    }
+  for (const condition of (entry.build_conditions || []).flat()) {
+    mapCondition(condition, name);
   }
   for (const rule of (entry.placement_rules || {}).unit_count_rules || []) {
     rule.unit_type_string = mapTypes(rule.unit_type_string);
