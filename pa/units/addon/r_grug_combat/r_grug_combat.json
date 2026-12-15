@@ -19,5 +19,12 @@
       "root": [0, 0, 0],
       "head": [0, 0, 3.5]
     }
+  },
+  "events": {
+    "captured": {
+      "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+      "effect_scale": 0.4,
+      "effect_attached": true
+    }
   }
 }
