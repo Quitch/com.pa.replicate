@@ -42,7 +42,7 @@ The factory takes the place of the metal extractor in the base game's extractor 
 
 Two things differ, because the factory is also the faction's only source of energy:
 
-- Each `Desire` entry has a twin, `Desire Energy`, one priority lower, with `DesireEnergy` in place of `DesireMetal`. An AI that is short of energy builds another factory.
+- `Replicate - Factory - Desire` and `Replicate - Factory - cdr Desire` each have a twin, `Desire Energy`, one priority lower, with `DesireEnergy` in place of `DesireMetal`. An AI that is short of energy builds another factory.
 - `Replicate - Factory - cdr` is the base game's `Basic Bot Factory` entry for the Commander, placed as an extractor is and built when the AI can afford its drain and a metal spot is free. It is the entry that builds the first factory.
 
 The base game's energy plant, storage, and advanced extractor entries have no Replicate copy.
@@ -60,7 +60,7 @@ The factory builds only what it is ordered to build. The original factory carrie
 
 ### Mines: `fabber_builds/replicate/minelayer.json`
 
-The two entries are Penchant AI's `Minelayer - Basic Mine Defense - Field` and `Minelayer - Basic Mine Defense - Mex` (`scripts/ai-sources/penchant_fabber_minelayer.json` is Penchant's file at commit `afeacb3`), with these changes:
+The two entries are Penchant AI's `Minelayer - Basic Mine Defense - Field` and `Minelayer - Basic Mine Defense - Mex` (`scripts/ai-sources/penchant_fabber_minelayer.json` is Penchant's file at commit `e80d2e9`, under the MIT License), with these changes:
 
 - The `HasPersonalityTag Minelayer` test is removed, so every AI that plays Replicate lays mines.
 - The builder is the Grug. Penchant uses the combat fabber, and the faction has none.
