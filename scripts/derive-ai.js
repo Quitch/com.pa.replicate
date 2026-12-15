@@ -101,7 +101,7 @@ const firstGroupOnly = (entry) => {
 };
 const desireEnergy = (entry) => {
   swapTest(entry, isTest("DesireMetal"), test("DesireEnergy"));
-  entry.priority = 500;
+  entry.priority -= 1;
 };
 const oneAtATime = (entry) => {
   entry.instance_count = 1;
@@ -390,6 +390,22 @@ function deriveAll(media) {
   return files;
 }
 
+// A file under pa/ai/ that the script does not write, such as one left by a renamed
+// output, would still ship and load.
+function removeUnwritten(files, check) {
+  const found = [];
+  for (const file of fs.readdirSync(OUT, { recursive: true })) {
+    const relative = file.split(path.sep).join("/");
+    if (relative.endsWith(".json") && !Object.hasOwn(files, relative)) {
+      found.push(relative + " (not written by this script)");
+      if (!check) {
+        fs.rmSync(path.join(OUT, file));
+      }
+    }
+  }
+  return found;
+}
+
 async function main(argv) {
   const check = argv.includes("--check");
   const prettier = require("prettier");
@@ -414,6 +430,7 @@ async function main(argv) {
       fs.writeFileSync(target, text);
     }
   }
+  stale.push(...removeUnwritten(files, check));
   const total = Object.keys(files).length;
   if (check && stale.length) {
     throw new Error(
@@ -426,7 +443,7 @@ async function main(argv) {
     "derive-ai: " +
       total +
       " files, " +
-      (check ? "all up to date" : stale.length + " written")
+      (check ? "all up to date" : stale.length + " written or removed")
   );
 }
 
