@@ -1,0 +1,99 @@
+# The Replicate AI
+
+How the AI plays Replicate, where each of its files comes from, and how to remake them.
+
+## How the game picks these files
+
+The game reads every file under `pa/ai/unit_maps/`, `pa/ai/fabber_builds/`, `pa/ai/factory_builds/`, `pa/ai/platoon_builds/`, and `pa/ai/platoon_templates/`, in all subfolders, from the base game and from every mod. The Replicate files sit beside the base game's and replace none of them.
+
+A build entry belongs to a faction through its `builders`. The base game's unit map names `Commander` as `Commander & Custom58`, and its fabbers and factories by file, so no base-game entry finds a Replicate unit to do the work. The Replicate entries name Replicate units only, so an AI playing a base-game commander never uses them. Platoon builds have no `builders` and take any unit that fits their template, so the base game's land platoons take Combat Grugs. The mod has no platoon files of its own.
+
+The files are for the base game's AI (`/pa/ai`). The Queller AI reads its own folders (`/pa/ai_queller/...`) and has no Replicate files there, so a Queller AI with a Replicate commander does nothing.
+
+## What the faction gives the AI
+
+| Unit                          | Unit-map key                                                                                                                                           | The AI uses it as                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Commander                     | `ReplicateCommander`                                                                                                                                   | A builder of factories, defences, radar, and teleporters                                                      |
+| Factory (`factory_1`)         | `ReplicateFactory`                                                                                                                                     | The metal extractor and the only factory. It must stand on a metal spot                                       |
+| Grug (`r_grug`)               | `ReplicateGrug`                                                                                                                                        | The fabber. It builds every structure and lays the mines                                                      |
+| Combat Grug (`r_grug_combat`) | `ReplicateCombatGrug`                                                                                                                                  | The army. It is the Grug without `UNITTYPE_Fabber` and `UNITTYPE_Construction`, so the AI puts it in platoons |
+| Structures                    | `ReplicateLandDefense`, `ReplicateAirDefense`, `ReplicateUmbrella`, `ReplicateRadar`, `ReplicateArtillery`, `ReplicateTeleporter`, `ReplicateLandMine` | The same roles as the base game's units they are copies of                                                    |
+
+The Wall (`r_wall`) has no key: the base game's own wall entry has priority 0 and is never used.
+
+The AI finds metal spots for the two unit-map keys named by `ai_metal_extractor_names` in the commander's unit file. Both name `ReplicateFactory`. Without them the AI looks for the base game's extractors, which this faction cannot build, and claims no metal spot.
+
+## Where each entry comes from
+
+`scripts/derive-ai.js` writes every file under `pa/ai/`. Each Replicate entry is one base-game entry, or one Penchant AI entry, with its unit-map keys and unit-type expressions changed to the faction's and the further edits listed here. The script's `PLAN` table is the full list; this section explains the edits.
+
+The base-game entries are read from the game install: `pa_ex1/ai/` where a file exists there, `pa/ai/` otherwise. The files in this repository were made from build 124751, a labs build. They use no build condition that the public build (124731) lacks.
+
+### Changes made to every entry
+
+- The name gets the prefix `Replicate - `.
+- `builders` keeps the Commander and the bot fabbers, as `ReplicateCommander` and `ReplicateGrug`. Builders the faction has no unit for are dropped.
+- `Structure & MetalProduction`, and the base game's two expressions for a factory, become `Structure & Factory & Custom5`. The Replicate factory carries neither `MetalProduction` nor `Construction`.
+
+### Economy: `fabber_builds/replicate/commander_economy_builds.json`, `fabber_economy_builds.json`
+
+The factory takes the place of the metal extractor in the base game's extractor entries, with the same priorities, so the AI expands across metal spots as it does for the base game.
+
+Two things differ, because the factory is also the faction's only source of energy:
+
+- Each `Desire` entry has a twin, `Desire Energy`, one priority lower, with `DesireEnergy` in place of `DesireMetal`. An AI that is short of energy builds another factory.
+- `Replicate - Factory - cdr` is the base game's `Basic Bot Factory` entry for the Commander, placed as an extractor is and built when the AI can afford its drain and a metal spot is free. It is the entry that builds the first factory.
+
+The base game's energy plant, storage, and advanced extractor entries have no Replicate copy.
+
+### Factory: `factory_builds/replicate/factory_land_builds.json`
+
+- `Replicate - Grug` is the base game's `Advanced Bot Fabber` entry. The base game's test `NeedAdvancedBotFabber` counts advanced fabbers against advanced factories, so it is replaced by a count the faction can meet: fewer than two Grugs for each factory on the planet.
+- `Replicate - Combat Grug` is the base game's `Advanced Assault Bot` entry, one priority below the Grug.
+
+The factory builds only what it is ordered to build. The original factory carried a repeating Grug order of its own (`initial_build_spec` with a `Continuous` stance). Under the AI that order ran beside the AI's, every factory alternated Grug and Combat Grug whatever these entries said, and the AI had 267 Grugs for 21 factories after 15 minutes. The order was removed from the unit for that reason.
+
+### Defence, intel, artillery, teleporters
+
+`fabber_defense_builds.json`, `fabber_intel_builds.json`, `fabber_offense_builds.json`, and `fabber_misc_builds.json` hold the base game's entries for the single laser tower, the missile tower, the Umbrella, the radar, the Holkins, the teleporter, fabber assistance, and fabbers teleporting to another planet. Only the keys and expressions change.
+
+### Mines: `fabber_builds/replicate/minelayer.json`
+
+The two entries are Penchant AI's `Minelayer - Basic Mine Defense - Field` and `Minelayer - Basic Mine Defense - Mex` (`scripts/ai-sources/penchant_fabber_minelayer.json` is Penchant's file at commit `afeacb3`), with these changes:
+
+- The `HasPersonalityTag Minelayer` test is removed, so every AI that plays Replicate lays mines.
+- The builder is the Grug. Penchant uses the combat fabber, and the faction has none.
+- `instance_count` is 1 and both entries share one count, so one Grug lays mines at a time. Penchant puts no limit on the entries and builds a few combat fabbers for the job. Grugs are the faction's only fabbers, so without a limit any number of them could be laying mines while defences and radar wait.
+- Penchant lays mines at bases that have no factory. Every Replicate base is a factory, so the test for an outpost is a base with no teleporter, and the count of structures does not leave factories out.
+
+Penchant's entry that builds the combat fabber has no Replicate copy.
+
+### Platoons
+
+None. The Combat Grug is a `Bot` with no `Fabber` and no `Construction` type, which is what the base game's land platoons ask for, so its scout, raid, attack, and transfer platoons take Combat Grugs as they take a Dox. `test/ai.test.js` holds the base game's expressions and checks the Combat Grug against them.
+
+The `Construction` type matters beyond the templates. A Combat Grug that carried it formed platoons from templates of its own and attacked an enemy that had a base, but the test `CanAttackWithPoolUnitsLand` never passed against an enemy commander standing alone. Two games against an idle commander differed only in that type, and each had a debug build that reported the test. With the type, the test failed on every check for 25 minutes, with 535 Combat Grugs waiting. Without it, the test passed whenever a Combat Grug was free, and they attacked from the second minute. The cause inside the game is not known.
+
+## What a game looks like
+
+Seen on build 124751 with an Absurd AI on The Ardennes.
+
+- The first factory is complete at 0:46 and the first Grug at 0:58. The AI holds about two Grugs for each factory and has about 20 factories at 15:00.
+- One Grug lays mines at a time: about 45 mines in 15 minutes.
+- Against an AI that builds a base, Combat Grugs leave from the second minute, a few at a time, as the base game's raid platoons do.
+- Against a commander that stands alone and builds nothing, Combat Grugs wait in the base until about 270 exist, at 12 to 13 minutes. Then they go together and kill the commander at about 15:00. Two games gave the same result. The base game's AI with its own units does not wait: it killed the same commander at 8 to 10 minutes. By elimination the attack test is what holds them, and the reason is not known.
+- A debug build that reports `CanAttackWithPoolUnitsLand` removes that wait: with one in the files, Combat Grugs left from the second minute in the same game. Do not judge attack timing from a game that has one.
+
+## Remaking the files
+
+```sh
+npm run derive:ai            # write pa/ai/ from the install
+npm run derive:ai -- --check # write nothing; fail if pa/ai/ differs
+```
+
+The script reads the install at its default Steam path. Give another with `--media=<path to media>` or the `PA_MEDIA` environment variable.
+
+After a game patch, run it, read the diff, and test the result in game. Then set `SOURCE_BUILD` in the script to the new build. `test/ai.test.js` compares `pa/ai/` with the script's output only while the install is at `SOURCE_BUILD`, because Steam can move the install to another build at any time.
+
+Do not edit a file under `pa/ai/` by hand. Change the script, so that the next run does not undo the edit.
