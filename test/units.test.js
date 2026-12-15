@@ -137,7 +137,8 @@ describe("load order", () => {
   // Between server mods that ship one path, the lower priority wins. This mod has
   // Replicate's priority, so it must not ship one of Replicate's paths. The unit list
   // is the exception: Community Mods merges the lists into a mod that mounts first.
-  it("ships no file at a path where Replicate ships one", () => {
+  // The fixture holds Replicate's JSON only, so other files are not checked.
+  it("ships no file at a path where Replicate ships JSON", () => {
     const shared = walk(path.join(REPO, "pa"))
       .map((file) => "/" + path.relative(REPO, file).replace(/\\/g, "/"))
       .filter(inReplicate);
