@@ -1,9 +1,10 @@
 "use strict";
 // npm run derive:ai [-- --check] [-- --media=<path to the game's media folder>]
 // Writes the Replicate AI files under pa/ai/ from the TITANS AI files in the base game
-// install. Each Replicate entry is one source entry with the edits in PLAN below, so a re-run after a game
-// patch shows what the patch changed. --check writes nothing and fails if a file on
-// disk differs from what would be written. docs/ai.md explains each edit.
+// install. Each Replicate entry is one source entry with the edits in PLAN below, so a
+// re-run after a game patch shows what the patch changed. --check writes nothing and
+// fails if a file on disk differs from what would be written. docs/ai.md explains each
+// edit.
 const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("./lib/commands.js");
