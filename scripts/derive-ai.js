@@ -114,10 +114,19 @@ const factoryAssisters = (entry, sources) => {
     "fabber_builds/fabber_land_builds.json",
     "Basic Bot Factory"
   );
-  insertAfter(entry, "priority", {
+  const added = {
     min_num_assisters: factory.min_num_assisters,
     max_num_assisters: factory.max_num_assisters,
-  });
+  };
+  for (const [name, value] of Object.entries(added)) {
+    if (!Number.isInteger(value)) {
+      throw new Error("Basic Bot Factory has no " + name);
+    }
+  }
+  if (!("priority" in entry)) {
+    throw new Error(entry.name + " has no priority to put the assisters after");
+  }
+  insertAfter(entry, "priority", added);
 };
 
 const ECONOMY = "fabber_builds/fabber_economy_builds.json";
