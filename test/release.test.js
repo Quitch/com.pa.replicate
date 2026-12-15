@@ -148,10 +148,12 @@ describe("minifyJson", () => {
     assert.equal(minifyJson('{ "a": 1, "a": 2 }', "t"), '{"a":1,"a":2}');
   });
 
-  it("names the file it cannot parse", () => {
+  it("names the file it cannot parse, and keeps the parse error as the cause", () => {
     assert.throws(
       () => minifyJson("{ 'a': 1 }", "pa/x.json"),
-      /^Error: pa\/x\.json: not valid JSON/
+      (error) =>
+        /^pa\/x\.json: not valid JSON/.test(error.message) &&
+        error.cause instanceof SyntaxError
     );
   });
 
