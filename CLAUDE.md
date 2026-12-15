@@ -53,7 +53,9 @@ is one.
   these are whole copies and they go stale when a game patch adds a unit. Compare them
   with the install's `pa_ex1/units/unit_list.json` and
   `pa/units/commanders/commander_list.json` after each patch. A unit that only the labs
-  branch has must not be added until the public build has it.
+  branch has is added too: without its line nobody can build it on the labs build with
+  the mod on, and on the public build the line only logs a missing unit file.
+  `test/registries.test.js` names those units in `LABS_ONLY`.
 - `ui/mods/pa.mla.unit.replicate/`: the scene scripts, in one folder for each scene:
   `shared_build/build_bar.js`, `icon_atlas/icons.js`, and
   `live_game_build_bar/tabs.js`. The directory keeps the
@@ -97,7 +99,8 @@ every edit there: a malformed unit or AI file can crash the PA server without na
 file. `test/ai.test.js` checks the AI files against the unit files: every unit-map key,
 builder, and unit-type expression must name a Replicate unit. Its comparison with
 `derive-ai.js` runs only while the game install is at the build the files were made
-from, and is skipped otherwise.
+from, and is skipped otherwise. `test/registries.test.js` compares the unit and
+commander lists with the installed game's, and is skipped without an install.
 
 CI (`.github/workflows/ci.yml`) runs lint, the format check, and the tests on pull
 requests and on pushes to `develop` and `main`.
