@@ -15,7 +15,6 @@
           "r_mine",
           "r_air_defense",
           "r_artillery",
-          "r_artillery_big",
         ])
     );
   } catch (e) {
