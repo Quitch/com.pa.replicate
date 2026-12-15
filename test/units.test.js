@@ -4,7 +4,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("../scripts/lib/commands.js");
-const { inReplicate, inRepo, spec } = require("../scripts/lib/specs.js");
+const {
+  inReplicate,
+  inRepo,
+  resolved,
+  spec,
+} = require("../scripts/lib/specs.js");
 
 const GRUG = "/pa/units/addon/r_grug/r_grug.json";
 const COMBAT_GRUG = "/pa/units/addon/r_grug_combat/r_grug_combat.json";
@@ -69,16 +74,18 @@ describe("Combat Grug", () => {
     );
   });
 
-  it("changes nothing else but its name, description, animation, and attachable block", () => {
+  it("changes nothing else but its name, description, animation, attachable block, and capture effect", () => {
     assert.deepEqual(Object.keys(combat).sort(), [
       "attachable",
       "base_spec",
       "description",
       "display_name",
+      "events",
       "model",
       "unit_types",
     ]);
     assert.deepEqual(Object.keys(combat.model), ["animtree"]);
+    assert.deepEqual(Object.keys(combat.events), ["captured"]);
   });
 
   // The Grug is transportable with no attachable block, so the server logs a
@@ -115,14 +122,16 @@ describe("AI factory", () => {
 
   // Replicate's factory repeats a Grug order from the moment it is complete. Under the
   // AI that order ran beside the AI's own, so the AI builds a factory without it.
-  it("is Replicate's factory without the repeating Grug order", () => {
+  it("is Replicate's factory without the repeating Grug order, with a capture effect", () => {
     assert.ok(!inRepo(FACTORY));
     assert.equal(factory.factory.initial_build_spec, GRUG);
     assert.equal(factory.factory.default_build_stance, "Continuous");
+    assert.equal(factory.events.captured, undefined);
     const expected = structuredClone(factory);
     delete expected.factory.initial_build_spec;
     delete expected.factory.default_build_stance;
     expected.description = aiFactory.description;
+    expected.events.captured = aiFactory.events.captured;
     assert.deepEqual(aiFactory, expected);
     assert.notEqual(aiFactory.description, factory.description);
   });
@@ -131,6 +140,36 @@ describe("AI factory", () => {
   it("shows the factory's strategic icon", () => {
     assert.equal(aiFactory.si_name, "factory_1");
   });
+});
+
+// From build 124753 each base-game unit has an events.captured effect, and no base spec
+// has one, so a unit made from Replicate's has none. The base game sizes the effect by
+// the larger of mesh_bounds x and y, over 10 for a unit and 20 for a structure, between
+// 0.4 and 5.0. Its Dox and Nuclear Missile Launcher are the sizes of these two units.
+function stockCaptureEffect(specPath) {
+  const structure = resolved(specPath, "unit_types").includes(
+    "UNITTYPE_Structure"
+  );
+  const [x, y] = resolved(specPath, "mesh_bounds");
+  const scale = Math.max(x, y) / (structure ? 20 : 10);
+  return {
+    effect_spec: structure
+      ? "/pa/effects/specs/capture_fx_structure.pfx"
+      : "/pa/effects/specs/capture_fx.pfx",
+    effect_scale: Math.round(Math.min(5, Math.max(0.4, scale)) * 100) / 100,
+    effect_attached: true,
+  };
+}
+
+describe("capture effect", () => {
+  for (const specPath of [COMBAT_GRUG, AI_FACTORY]) {
+    it("of " + specPath + " is the base game's, sized by its rule", () => {
+      assert.deepEqual(
+        resolved(specPath, "events").captured,
+        stockCaptureEffect(specPath)
+      );
+    });
+  }
 });
 
 describe("load order", () => {

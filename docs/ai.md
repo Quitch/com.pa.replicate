@@ -30,7 +30,7 @@ A commander's unit file can name the unit-map keys of its faction's basic and ad
 
 Players do not build either: the mod gives neither a build bar slot.
 
-- The Combat Grug (`r_grug_combat`) is Replicate's Grug through `base_spec`, with its own `unit_types` (see "Platoons"). It also fixes two things the Grug gets wrong, because the AI builds hundreds of them and each one would log both errors. The Grug can be carried but has no `attachable` block, so the server logs a `Transportable error` for each one; the Combat Grug has the block the base game's Dox carries. The Grug's animation tree has a recoil control for `bone_recoil_gun`, which its model lacks, so the client logs `Could not find bone` for each one; the Combat Grug's `model.animtree` names a copy of the tree without that control. `model` is an object, so the rest of the Grug's model stays.
+- The Combat Grug (`r_grug_combat`) is Replicate's Grug through `base_spec`, with its own `unit_types` (see "Platoons"). It also fixes two things the Grug gets wrong, because the AI builds hundreds of them and each one would log both errors. The Grug can be carried but has no `attachable` block, so the server logs a `Transportable error` for each one; the Combat Grug has the block the base game's Dox carries. The Grug's animation tree has a recoil control for `bone_recoil_gun`, which its model lacks, so the client logs `Could not find bone` for each one; the Combat Grug's `model.animtree` names a copy of the tree without that control. `model` is an object, so the rest of the Grug's model stays. It also has the base game's capture effect, which the Grug lacks; `events` is an object, so the Grug's other events stay.
 - The AI's factory (`factory_1_ai`): see "Factory" below.
 
 ## Where each entry comes from
@@ -63,7 +63,7 @@ The base game's energy plant, storage, and advanced extractor entries have no Re
 
 The AI builds a factory of its own, `factory_1_ai`, which builds only what it is ordered to build. Replicate's factory, `factory_1`, carries a repeating Grug order (`initial_build_spec` with a `Continuous` stance). Under the AI that order ran beside the AI's, every factory alternated Grug and Combat Grug whatever these entries said, and the AI had 267 Grugs for 21 factories after 15 minutes.
 
-`factory_1_ai` is a whole copy of Replicate's `factory_1` without the order, with a description that says only the AI builds it. It is not a `base_spec` child: `factory` is an object, objects merge key by key, and a child cannot remove a key its base has. It keeps the factory's strategic icon through `si_name`, and it has no build bar slot, so players do not build it. `test/units.test.js` fails if the two files differ in anything else.
+`factory_1_ai` is a whole copy of Replicate's `factory_1` without the order, with a description that says only the AI builds it. It is not a `base_spec` child: `factory` is an object, objects merge key by key, and a child cannot remove a key its base has. It keeps the factory's strategic icon through `si_name`, and it has no build bar slot, so players do not build it. It also has the base game's capture effect, which Replicate's factory lacks. `test/units.test.js` fails if the two files differ in anything else.
 
 ### Defence, intel, artillery, teleporters
 
