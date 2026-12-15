@@ -32,12 +32,6 @@
         "rotation_bone": "bone_pitch",
         "rotation_axis": "x"
       }
-    },
-    {
-      "type": "recoil",
-      "bone": "bone_recoil_gun",
-      "recoil_dist": 0.4,
-      "restore_time": 0.4
     }
   ]
 }

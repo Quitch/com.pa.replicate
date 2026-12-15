@@ -22,8 +22,8 @@ is one.
 
 ## Layout
 
-- `modinfo.json`: context `server`. Two scenes load a script each: `shared_build` and
-  `icon_atlas`.
+- `modinfo.json`: context `server`. Three scenes load a script each: `shared_build`,
+  `icon_atlas`, and `live_game_build_bar`.
 - `pa/units/addon/`: the faction's units. Every one carries `UNITTYPE_Custom5` where a
   base-game unit carries `UNITTYPE_Custom58`, and the faction's builders build
   `Custom5` units only, so neither side can build the other's units.
@@ -54,9 +54,12 @@ is one.
   these are whole copies and they go stale when a game patch adds a unit. Compare them
   with the install's `pa_ex1/units/unit_list.json` and
   `pa/units/commanders/commander_list.json` after each patch. A unit that only the labs
-  branch has must not be added until the public build has it.
+  branch has is added too: without its line nobody can build it on the labs build with
+  the mod on, and on the public build the line only logs a missing unit file.
+  `test/registries.test.js` names those units in `LABS_ONLY`.
 - `ui/mods/pa.mla.unit.replicate/`: the scene scripts, in one folder for each scene:
-  `shared_build/build_bar.js` and `icon_atlas/icons.js`. The directory keeps the
+  `shared_build/build_bar.js`, `icon_atlas/icons.js`, and
+  `live_game_build_bar/tabs.js`. The directory keeps the
   release identifier on both branches; `modinfo.json`'s scene URLs name it.
 - `ui/main/atlas/icon_atlas/img/strategic_icons/`: one `icon_si_<si_name>.png` for each
   unit.
@@ -70,6 +73,12 @@ is one.
   `unit_types`, `tools`, or `recon.observer.items` must list every entry it keeps.
 - The build bar shows a unit only if `shared_build/build_bar.js` gives it a tab, row,
   and column. A unit a builder can build but that has no slot is invisible to players.
+- The build bar keeps one unit for each tab, row, and column, for every faction
+  together. The faction's units therefore have tabs of their own (`grug`, `build`,
+  `gruglike`) and must never take a slot in one of the game's tabs: the base-game unit
+  in that slot would vanish from every player's build bar. The build bar labels only
+  the tabs it knows, so `live_game_build_bar/tabs.js` adds the faction's three with
+  their labels.
 - A unit's strategic icon is `icon_si_<si_name>.png`, and `si_name` defaults to the
   unit file's name. `icon_atlas/icons.js` must list the name.
 
@@ -91,7 +100,8 @@ every edit there: a malformed unit or AI file can crash the PA server without na
 file. `test/ai.test.js` checks the AI files against the unit files: every unit-map key,
 builder, and unit-type expression must name a Replicate unit. Its comparison with
 `derive-ai.js` runs only while the game install is at the build the files were made
-from, and is skipped otherwise.
+from, and is skipped otherwise. `test/registries.test.js` compares the unit and
+commander lists with the installed game's, and is skipped without an install.
 
 CI (`.github/workflows/ci.yml`) runs lint, the format check, and the tests on pull
 requests and on pushes to `develop` and `main`.
@@ -116,6 +126,13 @@ Nothing here runs without PA. Verify a change to `pa/**`, `ui/**`, or `modinfo.j
 loading PA with the mod enabled and playing a skirmish, and say in the commit message
 what was observed. This checkout is the live `-dev` mod folder when it sits in PA's
 `server_mods` directory.
+
+## Known problems
+
+- A factory on a deep-water metal spot is visible and produces, but each Grug it builds
+  stops at the factory's edge, just under the surface, and the next ones pile up on the
+  same point (seen at 4 of 5 water sites on Pacific, build 124751). A site close to the
+  shore worked. A second `model` entry for `WL_WaterSurface` changed nothing. Not fixed.
 
 ## Release flow
 
