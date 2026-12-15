@@ -77,15 +77,16 @@ no `Found faction replacement` line (see `docs/ai.md`).
 
 ## Unit list
 
-Community Mods merges the `unit_list.json` of every server mod that is on (its
-"merge unit lists" setting, on by default). With the merge off it uses the list of the
-mod that mounts first, which is this one. The list is therefore complete: the base
-game's units, Replicate's, and this mod's. PA has no way to append to a registry, so
-the list goes stale when a game patch adds a unit. Compare it with the install's
-`pa_ex1/units/unit_list.json` after each patch. A unit that only the labs branch has is
-listed too: without its line nobody can build it on the labs build with the mod on, and
-on the public build the line only logs a missing unit file. `test/registries.test.js`
-names those units in `LABS_ONLY`.
+Community Mods merges the `unit_list.json` of every server mod that is on (its "merge
+unit lists" setting, on by default). With the merge off it uses the whole list of the
+active unit mod with the lowest priority. That is this one, unless another unit mod
+below 89 is on: then the AI has no Combat Grug or factory. The list is therefore
+complete: the base game's units, Replicate's, and this mod's. PA has no way to append to
+a registry, so the list goes stale when a game patch adds a unit. Compare it with the
+install's `pa_ex1/units/unit_list.json` after each patch. A unit that only the labs
+branch has is listed too: without its line nobody can build it on the labs build with
+the mod on, and on the public build the line only logs a missing unit file.
+`test/registries.test.js` names those units in `LABS_ONLY`.
 
 Replicate's own list is older than the game's, so with Replicate alone on, some base
 game units cannot be built. The merge with this mod's list brings them back.

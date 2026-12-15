@@ -8,6 +8,7 @@ These files are derived from Planetary Annihilation's files, created by Uber Ent
 
 - `pa/ai/`: every build entry is a base-game AI entry with its units changed to the faction's, except the two entries in `pa/ai/fabber_builds/replicate/minelayer.json`.
 - `pa/units/unit_list.json`: the base game's list with the faction's units added.
+- `pa/units/addon/r_grug_combat/r_grug_combat.json`: its `attachable` block is the base game's Dox's (`assault_bot`).
 
 ## Penchant AI
 
