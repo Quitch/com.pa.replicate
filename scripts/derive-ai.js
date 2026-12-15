@@ -181,6 +181,22 @@ const PLAN = {
       "fabber_builds/fabber_offense_builds.json",
       "Long Range Artillery",
       "Long Range Artillery",
+      (entry) => {
+        // The base game asks for five factories or energy plants in the base. A
+        // Replicate base is its factories, one to a metal spot, so it asks for two.
+        swapTest(
+          entry,
+          (condition) =>
+            condition.test_type === "UnitCountInBase" &&
+            condition.unit_type_string0 ===
+              "Structure & (EnergyProduction | Factory)",
+          test("UnitCountInBase", {
+            unit_type_string0: "Structure & (EnergyProduction | Factory)",
+            compare0: ">=",
+            value0: 2,
+          })
+        );
+      },
     ],
   ],
   "fabber_builds/replicate/fabber_misc_builds.json": [
