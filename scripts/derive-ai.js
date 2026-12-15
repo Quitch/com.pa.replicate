@@ -13,7 +13,7 @@ const DEFAULT_MEDIA =
   "C:/Program Files (x86)/Steam/steamapps/common/Planetary Annihilation Titans/media";
 // The game build the files under pa/ai/ were last made from: version.txt in the folder
 // above media. Change it when a re-run on a newer build is committed.
-const SOURCE_BUILD = "124751";
+const SOURCE_BUILD = "124753";
 const OUT = path.join(REPO, "pa", "ai");
 const PENCHANT = "penchant:";
 

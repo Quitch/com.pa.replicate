@@ -28,7 +28,7 @@ The AI finds metal spots for the two unit-map keys named by `ai_metal_extractor_
 
 `scripts/derive-ai.js` writes every file under `pa/ai/`. Each Replicate entry is one base-game entry, or one Penchant AI entry, with its unit-map keys and unit-type expressions changed to the faction's and the further edits listed here. The script's `PLAN` table is the full list; this section explains the edits.
 
-The base-game entries are read from the game install: `pa_ex1/ai/` where a file exists there, `pa/ai/` otherwise. The files in this repository were made from build 124751, a labs build. They use no build condition that the public build (124731) lacks.
+The base-game entries are read from the game install: `pa_ex1/ai/` where a file exists there, `pa/ai/` otherwise. The files in this repository were made from build 124753, a labs build; build 124751 gave the same files. They use no build condition that the public build (124731) lacks.
 
 ### Changes made to every entry
 
@@ -77,13 +77,15 @@ The `Construction` type matters beyond the templates. A Combat Grug that carried
 
 ## What a game looks like
 
-Seen on build 124751 with an Absurd AI on The Ardennes.
+Seen with an Absurd AI on The Ardennes, on labs builds 124751 and 124753.
 
 - The first factory is complete at 0:46 and the first Grug at 0:58. The AI holds about two Grugs for each factory and has about 20 factories at 15:00.
 - One Grug lays mines at a time: about 45 mines in 15 minutes.
 - Against an AI that builds a base, Combat Grugs leave from the second minute, a few at a time, as the base game's raid platoons do.
-- Against a commander that stands alone and builds nothing, Combat Grugs wait in the base until about 270 exist, at 12 to 13 minutes. Then they go together and kill the commander at about 15:00. Two games gave the same result. The base game's AI with its own units does not wait: it killed the same commander at 8 to 10 minutes. By elimination the attack test is what holds them, and the reason is not known.
-- A debug build that reports `CanAttackWithPoolUnitsLand` removes that wait: with one in the files, Combat Grugs left from the second minute in the same game. Do not judge attack timing from a game that has one.
+- Against a commander that stands alone and builds nothing, the two builds differ, with no change in the mod between them:
+  - On 124753, Combat Grugs leave as they are built, damage the commander from minute 4 or 5, and kill it at about 11:50 (two games).
+  - On 124751, they waited in the base until about 270 existed, at 12 to 13 minutes, then went together and killed the commander at about 15:00 (two games). The base game's AI with its own units did not wait. By elimination the attack test held them; the reason is not known.
+- On 124751, a debug build that reported `CanAttackWithPoolUnitsLand` removed that wait: with one in the files, Combat Grugs left from the second minute. Do not judge attack timing from a game that has one.
 
 ## Remaking the files
 

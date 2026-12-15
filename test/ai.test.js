@@ -89,7 +89,7 @@ const NO_SUCH_UNIT = [
 
 // The unit types of the main rows of the base game's land platoons, and of the pools
 // its land platoon builds count: pa_ex1/ai/platoon_templates/platoon_templates.json
-// and pa_ex1/ai/platoon_builds/platoon_land_builds.json at build 124751.
+// and pa_ex1/ai/platoon_builds/platoon_land_builds.json at build 124753.
 const BASE_GAME_ARMY = [
   "(Bot & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - SelfDestruct - Deconstruction - Titan",
   "((Tank | Bot) & Mobile) - Fabber - AirDefense - OrbitalDefense - Construction - Artillery - Tactical - Heavy - Scout - SelfDestruct - Deconstruction - Titan",
