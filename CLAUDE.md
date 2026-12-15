@@ -32,10 +32,10 @@ is one.
   no `scenes`: the mod ships no scripts.
 - `pa/ai/`: the AI's files for the faction: a unit map, fabber builds, and factory
   builds, in files and folders named `replicate`. `scripts/derive-ai.js` writes every
-  one of them from the base game's AI files, so do not
-  edit one by hand: change the script. [`docs/ai.md`](docs/ai.md) explains the design
-  and each edit; read it before touching the AI. There are no platoon files: the base
-  game's land platoons take Combat Grugs.
+  one of them from the base game's AI files, so do not edit one by hand: change the
+  script. [`docs/ai.md`](docs/ai.md) explains the design and each edit; read it before
+  touching the AI. There are no platoon files: the base game's land platoons take Combat
+  Grugs.
 - `pa/units/addon/r_grug_combat/`: the Combat Grug, the AI's army unit. It is
   Replicate's Grug (`base_spec`) without `UNITTYPE_Fabber` and `UNITTYPE_Construction`.
   It also carries an `attachable` block and its own animation tree, which Replicate's
