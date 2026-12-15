@@ -106,7 +106,9 @@ function minifyJson(text, label) {
   try {
     parsed = JSON.parse(text);
   } catch (error) {
-    throw new Error(label + ": not valid JSON: " + error.message);
+    throw new Error(label + ": not valid JSON: " + error.message, {
+      cause: error,
+    });
   }
   const minified = text.replace(/"(?:[^"\\]|\\.)*"|[ \t\n\r]+/g, (token) =>
     token.startsWith('"') ? token : ""
