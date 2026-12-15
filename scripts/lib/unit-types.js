@@ -2,7 +2,7 @@
 // Evaluates a unit-type expression the way the game does: brackets first, then & and -
 // from left to right, then |.
 function tokens(expression) {
-  return expression.match(/[()&|-]|[A-Za-z0-9_]+/g) || [];
+  return expression.match(/[()&|-]|\w+/g) || [];
 }
 
 function parse(expression) {
