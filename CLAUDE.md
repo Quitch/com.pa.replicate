@@ -78,7 +78,7 @@ is one.
 ```sh
 npm ci --ignore-scripts # install the pinned tooling
 npm run verify          # lint, format check, tests: the check to run before a PR
-npm run lint:js         # ESLint: ES5 and Chrome 40 rules for ui/** (ignored for now: eslint.config.mjs)
+npm run lint:js         # ESLint: ES5 and Chrome 40 rules for ui/**
 npm run format:write    # Prettier
 npm test                # node --test
 npm run derive:ai       # rewrite pa/ai/ from the game install (see docs/ai.md)
