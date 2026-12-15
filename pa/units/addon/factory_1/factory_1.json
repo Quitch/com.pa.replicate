@@ -23,9 +23,7 @@
   "factory_cooldown_time": 5,
   "factory": {
     "store_units": false,
-    "spawn_points": ["bone_root"],
-    "initial_build_spec": "/pa/units/addon/r_grug/r_grug.json",
-    "default_build_stance": "Continuous"
+    "spawn_points": ["bone_root"]
   },
 
   "unit_types": [

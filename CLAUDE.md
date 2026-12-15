@@ -28,7 +28,8 @@ is one.
   base-game unit carries `UNITTYPE_Custom58`, and the faction's builders build
   `Custom5` units only, so neither side can build the other's units.
   - `factory_1/`: the factory. It needs a metal spot, produces metal and energy, and
-    builds Grugs. It is the faction's only economy structure.
+    builds Grugs and Combat Grugs. It is the faction's only economy structure. It has
+    no build order of its own: `docs/ai.md` says why the original's was removed.
   - `r_grug/`: the Grug, an amphibious bot that fights and builds every structure.
   - `r_grug_combat/`: the Combat Grug, the AI's army unit. It is the Grug (`base_spec`)
     without `UNITTYPE_Fabber` and `UNITTYPE_Construction`. It has no build bar slot on
@@ -39,7 +40,15 @@ is one.
     `r_teleporter` and `r_umbrella` also change cost and health, and `r_radar` sees mines
     within 200. They use the base game's models, weapons, and effects by path.
   - `extra/`: the commander's weapon, ammo, and build arm.
-- `pa/units/commanders/replicate_commander_1/`: the commander.
+- `pa/units/commanders/replicate_commander_1/`: the commander. Its
+  `ai_metal_extractor_names` tells the AI that the factory is the faction's metal
+  extractor.
+- `pa/ai/`: the AI's files for the faction: a unit map, fabber builds, and factory
+  builds, in files and folders named `replicate`. `scripts/derive-ai.js` writes every
+  one of them from the base game's AI files and Penchant AI's mine entries, so do not
+  edit one by hand: change the script. [`docs/ai.md`](docs/ai.md) explains the design
+  and each edit; read it before touching the AI. There are no platoon files: the base
+  game's land platoons take Combat Grugs.
 - `pa/units/unit_list.json`, `pa/units/commanders/commander_list.json`: the base game's
   registries with the faction's units added. PA has no way to append to a registry, so
   these are whole copies and they go stale when a game patch adds a unit. Compare them
@@ -71,12 +80,17 @@ npm run verify          # lint, format check, tests: the check to run before a P
 npm run lint:js         # ESLint: ES5 and Chrome 40 rules for ui/** (ignored for now: eslint.config.mjs)
 npm run format:write    # Prettier
 npm test                # node --test
+npm run derive:ai       # rewrite pa/ai/ from the game install (see docs/ai.md)
+npm run derive:ai -- --check   # write nothing; fail if pa/ai/ differs
 node --test --test-name-pattern="minifyJson"   # one suite or test by name
 ```
 
 `npm test` parses every JSON file under `pa/` (the `minifyJson` suite). Run it after
 every edit there: a malformed unit or AI file can crash the PA server without naming the
-file.
+file. `test/ai.test.js` checks the AI files against the unit files: every unit-map key,
+builder, and unit-type expression must name a Replicate unit. Its comparison with
+`derive-ai.js` runs only while the game install is at the build the files were made
+from, and is skipped otherwise.
 
 CI (`.github/workflows/ci.yml`) runs lint, the format check, and the tests on pull
 requests and on pushes to `develop` and `main`.
@@ -141,3 +155,6 @@ get no entry.
 
 MIT. `LICENSE` carries the original's copyright line (2024 BotWhan) and this fork's
 (2026 Quitch); the MIT licence requires the original notice in every copy, so keep both.
+`THIRD-PARTY-NOTICES.md` ships with the mod as well. It lists the files made from the
+base game's files and from Penchant AI's, with Penchant AI's copyright line and licence
+text. Change it with any change to where those files come from.

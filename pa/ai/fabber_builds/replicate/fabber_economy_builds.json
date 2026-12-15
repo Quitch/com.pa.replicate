@@ -1,0 +1,336 @@
+{
+  "build_list": [
+    {
+      "name": "Replicate - Factory - Desire - Area",
+      "to_build": "ReplicateFactory",
+      "instance_count": 2,
+      "shared_instance_count": "BasicMetal",
+      "priority": 501,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          { "test_type": "DesireMetal" },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      },
+      "task_type": "AreaBuild"
+    },
+    {
+      "name": "Replicate - Factory - Expand - Area 1",
+      "to_build": "ReplicateFactory",
+      "instance_count": 2,
+      "shared_instance_count": "BasicMetal",
+      "priority": 499,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "AloneOnPlanet", "boolean": false },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber - Orbital",
+            "compare0": ">",
+            "value0": 2
+          }
+        ],
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "AloneOnPlanet", "boolean": false },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">",
+            "value0": 0
+          }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      },
+      "task_type": "AreaBuild"
+    },
+    {
+      "name": "Replicate - Factory - Expand - Area Alone",
+      "to_build": "ReplicateFactory",
+      "instance_count": 4,
+      "shared_instance_count": "BasicMetal",
+      "priority": 499,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "CanAffordBuildDemand" },
+          { "test_type": "AloneOnPlanet", "boolean": true },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber - Orbital",
+            "compare0": ">",
+            "value0": 2
+          }
+        ],
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "CanAffordBuildDemand" },
+          { "test_type": "AloneOnPlanet", "boolean": true },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">",
+            "value0": 0
+          }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      },
+      "task_type": "AreaBuild"
+    },
+    {
+      "name": "Replicate - Factory - Expand Low Pri - Area",
+      "to_build": "ReplicateFactory",
+      "instance_count": 4,
+      "shared_instance_count": "BasicMetal",
+      "priority": 2,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "CanAffordBuildDemand" },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      },
+      "task_type": "AreaBuild"
+    },
+    {
+      "name": "Replicate - Factory - Desire",
+      "to_build": "ReplicateFactory",
+      "instance_count": 2,
+      "shared_instance_count": "BasicMetal",
+      "priority": 501,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          { "test_type": "DesireMetal" },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      }
+    },
+    {
+      "name": "Replicate - Factory - Desire Energy",
+      "to_build": "ReplicateFactory",
+      "instance_count": 2,
+      "shared_instance_count": "BasicMetal",
+      "priority": 500,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          { "test_type": "DesireEnergy" },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      }
+    },
+    {
+      "name": "Replicate - Factory - Expand 1",
+      "to_build": "ReplicateFactory",
+      "instance_count": 2,
+      "shared_instance_count": "BasicMetal",
+      "priority": 499,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Fabber - Orbital",
+            "compare0": ">",
+            "value0": 2
+          }
+        ],
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Structure & Factory & Custom5",
+            "compare0": ">",
+            "value0": 0
+          },
+          {
+            "test_type": "UnitCountOnPlanet",
+            "unit_type_string0": "Commander",
+            "compare0": ">",
+            "value0": 0
+          }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      }
+    },
+    {
+      "name": "Replicate - Factory - Expand Low Pri",
+      "to_build": "ReplicateFactory",
+      "instance_count": 4,
+      "shared_instance_count": "BasicMetal",
+      "priority": 2,
+      "base_sort": "FromBuilder",
+      "builders": ["ReplicateGrug"],
+      "build_conditions": [
+        [
+          {
+            "test_type": "HasPersonalityTag",
+            "string0": "SlowerExpansion",
+            "boolean": false
+          },
+          { "test_type": "CanAffordBuildDemand" },
+          { "test_type": "CanFindMetalSpotToBuildBasic", "boolean": true }
+        ]
+      ],
+      "placement_rules": {
+        "placement_type": "FromMainBaseCenter",
+        "threat": {
+          "influence_type": "AntiSurface",
+          "compare_type": "<",
+          "radius": 10,
+          "value": 50
+        }
+      }
+    }
+  ]
+}

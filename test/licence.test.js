@@ -34,3 +34,22 @@ describe("licence", () => {
     assert.ok(!exportIgnored().includes("LICENSE"));
   });
 });
+
+describe("third-party notices", () => {
+  const notices = read("THIRD-PARTY-NOTICES.md");
+
+  it("ship in a release archive", () => {
+    assert.ok(!exportIgnored().includes("THIRD-PARTY-NOTICES.md"));
+  });
+
+  // Penchant AI's MIT licence requires its copyright line and permission notice with
+  // every copy of the entries taken from it.
+  it("carry Penchant AI's copyright line and licence for the mine entries", () => {
+    assert.match(notices, /pa\/ai\/fabber_builds\/replicate\/minelayer\.json/);
+    assert.match(notices, /^Copyright \(c\) 2017 Quitch$/m);
+    assert.match(
+      notices.replace(/\s+/g, " "),
+      /The above copyright notice and this permission notice shall be included/
+    );
+  });
+});
