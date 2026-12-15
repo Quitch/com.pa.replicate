@@ -32,8 +32,9 @@ is one.
   - `r_grug/`: the Grug, an amphibious bot that fights and builds every structure.
   - `r_turret_1/`, `r_air_defense/`, `r_radar/`, `r_artillery/`, `r_teleporter/`,
     `r_umbrella/`, `r_mine/`, `r_wall/`: structures. Each is the base game's unit file
-    with `Custom5` and an `si_name`; `r_teleporter` and `r_umbrella` also change cost
-    and health. They use the base game's models, weapons, and effects by path.
+    with `Custom5` in its unit types and, except `r_artillery`, an `si_name`.
+    `r_teleporter` and `r_umbrella` also change cost and health, and `r_radar` sees mines
+    within 200. They use the base game's models, weapons, and effects by path.
   - `extra/`: the commander's weapon, ammo, and build arm.
 - `pa/units/commanders/replicate_commander_1/`: the commander.
 - `pa/units/unit_list.json`, `pa/units/commanders/commander_list.json`: the base game's
@@ -64,7 +65,7 @@ is one.
 ```sh
 npm ci --ignore-scripts # install the pinned tooling
 npm run verify          # lint, format check, tests: the check to run before a PR
-npm run lint:js         # ESLint: ES5 and Chrome 40 rules for ui/**
+npm run lint:js         # ESLint: ES5 and Chrome 40 rules for ui/** (ignored for now: eslint.config.mjs)
 npm run format:write    # Prettier
 npm test                # node --test
 node --test --test-name-pattern="minifyJson"   # one suite or test by name
