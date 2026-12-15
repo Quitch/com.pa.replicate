@@ -1,6 +1,2 @@
 node_modules
 package-lock.json
-
-# The two shipped scripts are as the original mod wrote them. They are formatted, and
-# this entry removed, in the change that brings them up to eslint.config.mjs.
-ui/**

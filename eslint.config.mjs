@@ -9,12 +9,6 @@ import { defineConfig } from "eslint/config";
 
 export default defineConfig([
   {
-    // The two shipped scripts are as the original mod wrote them and do not pass this
-    // config yet. They are brought up to it, and this block removed, in a change of
-    // their own.
-    ignores: ["ui/**"],
-  },
-  {
     files: ["**/*.js"],
     languageOptions: {
       // Parser setting, not a statement about what PA can run - Chrome 40 support is

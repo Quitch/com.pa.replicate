@@ -54,7 +54,8 @@ is one.
   with the install's `pa_ex1/units/unit_list.json` and
   `pa/units/commanders/commander_list.json` after each patch. A unit that only the labs
   branch has must not be added until the public build has it.
-- `ui/mods/pa.mla.unit.replicate/`: the two scene scripts. The directory keeps the
+- `ui/mods/pa.mla.unit.replicate/`: the scene scripts, in one folder for each scene:
+  `shared_build/build_bar.js` and `icon_atlas/icons.js`. The directory keeps the
   release identifier on both branches; `modinfo.json`'s scene URLs name it.
 - `ui/main/atlas/icon_atlas/img/strategic_icons/`: one `icon_si_<si_name>.png` for each
   unit.
@@ -66,10 +67,10 @@ is one.
 - A unit inherits through `base_spec`. Objects merge key by key; an array or a scalar
   in the unit replaces the base's value whole. A unit that changes one entry of
   `unit_types`, `tools`, or `recon.observer.items` must list every entry it keeps.
-- The build bar shows a unit only if `shared_build.js` gives it a tab, row, and
-  column. A unit a builder can build but that has no slot is invisible to players.
+- The build bar shows a unit only if `shared_build/build_bar.js` gives it a tab, row,
+  and column. A unit a builder can build but that has no slot is invisible to players.
 - A unit's strategic icon is `icon_si_<si_name>.png`, and `si_name` defaults to the
-  unit file's name. `icon_atlas.js` must list the name.
+  unit file's name. `icon_atlas/icons.js` must list the name.
 
 ## Commands
 
@@ -101,6 +102,12 @@ plus the features `eslint.config.mjs` lists. No `let`, arrow functions, template
 literals, or `class`; a parse error takes out the whole script. `_` (lodash 3), `ko`,
 `$`, `model`, and `Build` are globals. Tooling under `scripts/` and `test/` is Node and
 may use current syntax.
+
+Each script is one function, called at once, whose body is a `try`. Its `catch` logs
+`"Replicate: "` and the error with `console.error`, so a failure names the mod and does
+not stop the scene's other scripts. A script leaves no global behind: every mod's
+scripts for a scene share one scope with the game's. `test/ui.test.js` runs each script
+against stand-ins for the scene's globals.
 
 ## Testing in game
 
