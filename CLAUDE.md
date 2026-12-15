@@ -30,6 +30,9 @@ is one.
   - `factory_1/`: the factory. It needs a metal spot, produces metal and energy, and
     builds Grugs. It is the faction's only economy structure.
   - `r_grug/`: the Grug, an amphibious bot that fights and builds every structure.
+  - `r_grug_combat/`: the Combat Grug, the AI's army unit. It is the Grug (`base_spec`)
+    without `UNITTYPE_Fabber` and `UNITTYPE_Construction`. It has no build bar slot on
+    purpose: only the AI builds it.
   - `r_turret_1/`, `r_air_defense/`, `r_radar/`, `r_artillery/`, `r_teleporter/`,
     `r_umbrella/`, `r_mine/`, `r_wall/`: structures. Each is the base game's unit file
     with `Custom5` in its unit types and, except `r_artillery`, an `si_name`.
