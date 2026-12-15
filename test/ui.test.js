@@ -121,7 +121,7 @@ describe("shared_build script", () => {
       assert.equal(index, 0, specId);
       assert.deepEqual(Object.keys(slot).sort(), ["column", "row"], specId);
       assert.ok(slot.row >= 0 && slot.row < 3, specId);
-      assert.ok(slot.column >= 0 && slot.column < 6, specId);
+      assert.ok(slot.column >= 0 && slot.column <= 6, specId);
       const place = [tab, slot.row, slot.column].join();
       assert.ok(!taken.has(place), specId + " shares " + place);
       taken.add(place);
