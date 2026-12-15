@@ -11,10 +11,10 @@
     "derive:ai": "node scripts/derive-ai.js"
   },
   "dependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-es-x": "^9.7.0",
+    "eslint-plugin-es-x": "^10.1.0",
     "eslint-plugin-lodash": "^8.1.0",
     "globals": "^17.8.0",
     "prettier": "^3.9.6"
