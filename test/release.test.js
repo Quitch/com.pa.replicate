@@ -36,7 +36,7 @@ const CHANGELOG =
   "# CHANGELOG\n\n## v1.1.0 - 2026-12-20\n\n- One\n- Two\n\n## v1.0.0 - 2026-12-14\n\n- Old\n";
 
 const DEVELOP_MODINFO =
-  '{\n  "identifier": "com.pa.quitch.replicate-ai-dev",\n  "display_name": "Replicate AI DEV",\n  "version": "1.1.0",\n  "priority": 89\n}\n';
+  '{\n  "identifier": "com.pa.quitch.replicate-ai-dev",\n  "display_name": "Replicate AI DEV",\n  "version": "1.1.0",\n  "priority": 100\n}\n';
 
 describe("releaseHeading", () => {
   it("reads the first heading's version and date", () => {

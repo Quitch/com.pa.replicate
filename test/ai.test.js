@@ -169,15 +169,10 @@ describe("Replicate AI files", () => {
     );
   });
 
-  // The engine reads the two extractor keys from the commander, and looks each up in
-  // the unit map. Without them it looks for the base game's extractors, and an AI
-  // that cannot build those never claims a metal spot.
-  it("tells the AI that the factory is the faction's metal extractor", () => {
-    const names = spec(COMMANDER).ai_metal_extractor_names;
-    assert.deepEqual(Object.keys(names).sort(), ["advanced", "basic"]);
-    for (const key of Object.values(names)) {
-      assert.equal(unitMap[key].spec_id, FACTORY);
-    }
+  // The factory takes the metal extractor's place in the extractor entries, which
+  // look for a free metal spot.
+  it("puts the factory on a metal spot", () => {
+    assert.equal(unitMap.ReplicateFactory.spec_id, FACTORY);
     assert.ok(spec(FACTORY).feature_requirements.includes("metal_spot"));
   });
 

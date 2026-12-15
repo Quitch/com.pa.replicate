@@ -2,7 +2,7 @@
 
 How the AI plays Replicate, where each of its files comes from, and how to remake them.
 
-The faction is the Replicate mod's (`pa.mla.unit.replicate`), which this mod depends on. This mod ships the AI's files, two units only the AI builds (the Combat Grug and the AI's factory), and the AI's keys on Replicate's commander. Every other unit named here is Replicate's.
+The faction is the Replicate mod's (`pa.mla.unit.replicate`), which this mod depends on. This mod ships the AI's files and two units only the AI builds (the Combat Grug and the AI's factory). Every other unit named here is Replicate's, the commander included.
 
 ## How the game picks these files
 
@@ -24,9 +24,7 @@ The files are for the base game's AI (`/pa/ai`). The Queller AI reads its own fo
 
 The Wall (`r_wall`) has no key: the base game's own wall entry has priority 0 and is never used.
 
-`ai_metal_extractor_names` in the commander's unit file names the unit-map keys of the faction's basic and advanced metal extractors. Both name `ReplicateFactory`. When the server reads them, its log has `Found faction replacement 'BasicMetalExtractor' => 'ReplicateFactory'`, and the same line for `AdvancedMetalExtractor`. That line is the check that the keys loaded. What the engine does with them is not known. In a test without them (labs 124753, an Absurd AI against an idle commander on The Ardennes), the AI still built its factories on metal spots, as many in the first three and a half minutes as with them.
-
-Replicate's commander has no such keys, so this mod ships a copy of it with them added: the only path both mods ship. The copy has to win, and between server mods the lower `priority` wins. Replicate's is 100. Commander-Merger, which Exiles and Bug Faction depend on, ships its own copy of the commander, without the keys, at 90. This mod's priority is 89.
+A commander's unit file can name the unit-map keys of its faction's basic and advanced metal extractors in `ai_metal_extractor_names`. When the server reads them, its log has a `Found faction replacement 'BasicMetalExtractor' => ...` line. What the engine does with them is not known. Replicate's commander has none, and this mod does not add them: that takes a copy of Replicate's commander, which goes stale when Replicate changes it and must win over Commander-Merger's copy. The AI claims metal spots without them. On labs 124753, an Absurd AI against an idle commander on The Ardennes built its factories as fast without them as with them: 15 at 9:40 in two games without them, and in one with them. For the attack, see "What a game looks like".
 
 ## The units this mod adds
 
@@ -96,7 +94,7 @@ Seen with an Absurd AI on The Ardennes, on labs builds 124751 and 124753.
 - One Grug lays mines at a time: about 45 mines in 15 minutes.
 - Against an AI that builds a base, Combat Grugs leave from the second minute, a few at a time, as the base game's raid platoons do.
 - Against a commander that stands alone and builds nothing, the two builds differ, with no change in the mod between them:
-  - On 124753, Combat Grugs leave as they are built, damage the commander from minute 4 or 5, and kill it at about 11:50 (two games).
+  - On 124753, Combat Grugs leave as they are built, damage the commander from minute 4 or 5, and kill it at about 11:50 (two games). Five later games, polled every 2 minutes 20 seconds of game time, had it dead between 8:30 and 12:30 in four. In the fifth it died between 14:20 and 16:40, with 362 Combat Grugs alive at 14:20: the wait seen on 124751. Two of the five had no `ai_metal_extractor_names`: the one that waited, and one that did not.
   - On 124751, they waited in the base until about 270 existed, at 12 to 13 minutes, then went together and killed the commander at about 15:00 (two games). The base game's AI with its own units did not wait. By elimination the attack test held them; the reason is not known.
 - On 124751, a debug build that reported `CanAttackWithPoolUnitsLand` removed that wait: with one in the files, Combat Grugs left from the second minute. Do not judge attack timing from a game that has one.
 

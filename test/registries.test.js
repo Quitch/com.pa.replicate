@@ -47,9 +47,7 @@ const REPLICATE_ICONS = [
 ];
 
 describe("unit list", () => {
-  // Community Mods merges the unit lists of every server mod that is on. With the
-  // merge off it uses one mod's list whole: the lowest priority's, which is this one
-  // unless another unit mod below 89 is on. So the list has to be complete.
+  // Community Mods merges the unit lists of every server mod that is on.
   it("names each unit once", () => {
     const entries = ours();
     assert.equal(new Set(entries).size, entries.length);
