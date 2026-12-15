@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Adds the Combat Grug, a Grug that the AI uses as its army. Only the AI builds it
+- The AI can play Replicate. It expands with factories, builds defences and radar, lays mines, and attacks with Combat Grugs
 
 ## v0.5 - 2024-07-22
 

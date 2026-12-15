@@ -2,6 +2,10 @@
   "base_spec": "/pa/units/commanders/quad_base/quad_base.json",
   "si_name": "replicate_commander_1",
   "catalog_object_name": "TankAeson",
+  "ai_metal_extractor_names": {
+    "basic": "ReplicateFactory",
+    "advanced": "ReplicateFactory"
+  },
   "client": {
     "ui": {
       "image": "/pa/units/commanders/replicate_commander_1/img_rep_com_1.png",
