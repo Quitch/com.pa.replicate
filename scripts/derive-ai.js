@@ -379,7 +379,21 @@ function deriveAll(media) {
     "unit_maps/replicate.json": { unit_map: UNIT_MAP },
   };
   for (const [file, plan] of Object.entries(PLAN)) {
-    files[file] = { build_list: plan.map((item) => derive(sources, item)) };
+    const buildList = plan.map((item) => derive(sources, item));
+    // A Replicate builder takes any fabber task, with no limit on how many builders
+    // run each one at once. Teleporters, and sending a Grug through one, keep the base
+    // game's limit.
+    if (file.startsWith("fabber_builds/")) {
+      for (const entry of buildList) {
+        if (
+          entry.to_build !== "ReplicateTeleporter" &&
+          entry.task_type !== "TeleportFabberToPlanet"
+        ) {
+          entry.instance_count = -1;
+        }
+      }
+    }
+    files[file] = { build_list: buildList };
   }
   return files;
 }
