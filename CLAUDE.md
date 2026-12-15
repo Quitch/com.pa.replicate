@@ -43,8 +43,8 @@ is one.
 - `pa/units/addon/factory_1_ai/`: the AI's factory. It is Replicate's `factory_1`
   without the repeating Grug order. It is a whole copy, not a `base_spec` child, so
   `test/units.test.js` compares it with Replicate's file.
-- `pa/units/unit_list.json`: the base game's unit list with Replicate's units and this
-  mod's two added (see "Unit list").
+- `pa/units/unit_list.json`: the base game's unit list with this mod's two units added
+  (see "Unit list").
 - `test/fixtures/replicate-0.5/`: Replicate's JSON files exactly as Community Mods
   publishes version 0.5. The tests read Replicate's units from here. Prettier leaves the
   folder alone; never reformat it.
@@ -75,12 +75,15 @@ file at a path where Replicate ships JSON.
 
 Community Mods merges the `unit_list.json` of every server mod that is on. Its setting
 to stop the merge is a leftover with no control in its UI. The list holds the base
-game's units, Replicate's, and this mod's. PA has no way to append to a registry, so the
-list goes stale when a game patch adds a unit. Compare it with the install's
-`pa_ex1/units/unit_list.json` after each patch. A unit that only the labs branch has is
-listed too: without its line nobody can build it on the labs build with the mod on, and
-on the public build the line only logs a missing unit file. `test/registries.test.js`
-names those units in `LABS_ONLY`.
+game's units and this mod's two, and none of Replicate's: Replicate's own list names
+them. Community Mods names each unit in a mod's list from that mod's own files, so an
+entry here for a unit of Replicate's would show its path, not its name, on Community
+Mods' Units tab. PA has no way to append to a registry, so the list goes stale when a
+game patch adds a unit. Compare it with the install's `pa_ex1/units/unit_list.json`
+after each patch. A unit that only the labs branch has is listed too: without its line
+nobody can build it on the labs build with the mod on, and on the public build the line
+only logs a missing unit file. `test/registries.test.js` names those units in
+`LABS_ONLY`.
 
 Replicate's own list is older than the game's, so with Replicate alone on, some base
 game units cannot be built. The merge with this mod's list brings them back.

@@ -5,12 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("../scripts/lib/commands.js");
 const { DEFAULT_MEDIA } = require("../scripts/derive-ai.js");
-const {
-  exists,
-  inRepo,
-  replicateSpec,
-  resolved,
-} = require("../scripts/lib/specs.js");
+const { inRepo, resolved } = require("../scripts/lib/specs.js");
 
 const MEDIA = process.env.PA_MEDIA || DEFAULT_MEDIA;
 const UNIT_LIST = "/pa/units/unit_list.json";
@@ -53,24 +48,18 @@ describe("unit list", () => {
     assert.equal(new Set(entries).size, entries.length);
   });
 
-  // Replicate's list also names gatling_tank, a unit it does not ship.
-  it("names every unit of Replicate's that Replicate's list names", () => {
-    const missing = replicateSpec(UNIT_LIST).units.filter(
-      (specPath) =>
-        isReplicate(specPath) && exists(specPath) && !ours().includes(specPath)
-    );
-    assert.deepEqual(missing, []);
-  });
-
-  it("names only Replicate units that this mod or Replicate has", () => {
+  // Replicate's own list names its units. Community Mods names each unit in a mod's
+  // list from that mod's own files, so an entry here for a unit of Replicate's would
+  // show its path, not its name, on Community Mods' Units tab.
+  it("names no unit of Replicate's", () => {
     assert.deepEqual(
-      ours().filter((specPath) => isReplicate(specPath) && !exists(specPath)),
+      ours().filter((specPath) => isReplicate(specPath) && !inRepo(specPath)),
       []
     );
   });
 
   // The game has no way to add to a list, so the file is the base game's list with
-  // the faction's units added, and a game patch that adds a unit leaves it stale: with
+  // the mod's units added, and a game patch that adds a unit leaves it stale: with
   // the mod on, nobody can build that unit. Needs the game install, so CI skips it.
   it("holds every unit of the installed game, and no unit it lacks", (t) => {
     if (!fs.existsSync(MEDIA)) {
