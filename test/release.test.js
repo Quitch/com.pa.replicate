@@ -36,9 +36,7 @@ const CHANGELOG =
   "# CHANGELOG\n\n## v1.1.0 - 2026-12-20\n\n- One\n- Two\n\n## v1.0.0 - 2026-12-14\n\n- Old\n";
 
 const DEVELOP_MODINFO =
-  '{\n  "identifier": "pa.mla.unit.replicate-dev",\n  "display_name": "Replicate DEV",\n  "version": "1.1.0",\n  "priority": 100\n}\n';
-const MAIN_MODINFO =
-  '{\n  "identifier": "pa.mla.unit.replicate",\n  "display_name": "Replicate",\n  "version": "1.0.0",\n  "priority": 50\n}\n';
+  '{\n  "identifier": "com.pa.quitch.replicate-ai-dev",\n  "display_name": "Replicate AI DEV",\n  "version": "1.1.0",\n  "priority": 89\n}\n';
 
 describe("releaseHeading", () => {
   it("reads the first heading's version and date", () => {
@@ -187,13 +185,13 @@ describe("isMinifiedOnMain", () => {
 });
 
 describe("releaseModinfo", () => {
-  it("changes the identifier and display name, and nothing else", () => {
-    const out = releaseModinfo(DEVELOP_MODINFO, MAIN_MODINFO);
+  it("drops the dev suffixes from the identifier and display name, and changes nothing else", () => {
+    const out = releaseModinfo(DEVELOP_MODINFO);
     assert.equal(
       out,
-      DEVELOP_MODINFO.replace("replicate-dev", "replicate").replace(
-        "Replicate DEV",
-        "Replicate"
+      DEVELOP_MODINFO.replace("replicate-ai-dev", "replicate-ai").replace(
+        "Replicate AI DEV",
+        "Replicate AI"
       )
     );
   });
@@ -203,7 +201,7 @@ describe("releaseModinfo", () => {
     "keeps the layout of this repo's modinfo.json",
     { skip: !/-dev"/.test(repoModinfo) && "main's own modinfo.json" },
     () => {
-      const out = releaseModinfo(repoModinfo, MAIN_MODINFO);
+      const out = releaseModinfo(repoModinfo);
       const beforeLines = repoModinfo.split("\n");
       const changed = out
         .split("\n")
@@ -213,10 +211,17 @@ describe("releaseModinfo", () => {
     }
   );
 
-  it("refuses a main that carries the -dev identifier", () => {
+  it("refuses a develop without the dev suffixes", () => {
     assert.throws(
-      () => releaseModinfo(DEVELOP_MODINFO, DEVELOP_MODINFO),
-      /should be the release identifier/
+      () =>
+        releaseModinfo(
+          DEVELOP_MODINFO.replace("replicate-ai-dev", "replicate-ai")
+        ),
+      /identifier is "com.pa.quitch.replicate-ai"; it should end with "-dev"/
+    );
+    assert.throws(
+      () => releaseModinfo(DEVELOP_MODINFO.replace("AI DEV", "AI")),
+      /display_name is "Replicate AI"; it should end with " DEV"/
     );
   });
 
@@ -226,9 +231,8 @@ describe("releaseModinfo", () => {
         releaseModinfo(
           DEVELOP_MODINFO.replace(
             '"version"',
-            '"display_name": "x",\n  "version"'
-          ),
-          MAIN_MODINFO
+            '"display_name": "x DEV",\n  "version"'
+          )
         ),
       /modinfo.json display_name: expected one match, found 2/
     );

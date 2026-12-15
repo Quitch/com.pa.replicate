@@ -90,7 +90,8 @@ function setModinfoString(text, key, value) {
   return text.replace(pattern, (_, prefix) => prefix + JSON.stringify(value));
 }
 
-const MAIN_IDENTITY_KEYS = ["identifier", "display_name"];
+// develop's identifier and display name carry these; main's are the same without them.
+const DEV_SUFFIXES = { identifier: "-dev", display_name: " DEV" };
 const MAIN_PRETTIER_IGNORE =
   "\n# main only, added by scripts/release-main.js: pa/**/*.json is minified there.\npa/**/*.json\n";
 
@@ -116,18 +117,25 @@ function minifyJson(text, label) {
   return minified;
 }
 
-function releaseModinfo(developText, mainText) {
-  const main = JSON.parse(mainText);
-  if (/-dev$/i.test(main.identifier)) {
-    throw new Error(
-      "main's modinfo.json identifier is " +
-        JSON.stringify(main.identifier) +
-        "; it should be the release identifier"
-    );
-  }
+// main's identifier and display name are develop's without the dev suffixes. They are
+// not read from main, which held the original faction's identity before this mod's
+// first release.
+function releaseModinfo(developText) {
+  const develop = JSON.parse(developText);
   let out = developText;
-  for (const key of MAIN_IDENTITY_KEYS) {
-    out = setModinfoString(out, key, main[key]);
+  for (const [key, suffix] of Object.entries(DEV_SUFFIXES)) {
+    const value = develop[key];
+    if (typeof value !== "string" || !value.endsWith(suffix)) {
+      throw new Error(
+        "develop's modinfo.json " +
+          key +
+          " is " +
+          JSON.stringify(value) +
+          "; it should end with " +
+          JSON.stringify(suffix)
+      );
+    }
+    out = setModinfoString(out, key, value.slice(0, -suffix.length));
   }
   return out;
 }
