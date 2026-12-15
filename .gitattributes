@@ -7,6 +7,9 @@
 *.gif binary
 *.papa binary
 
+# Replicate's files as it publishes them, line endings included
+test/fixtures/** -text
+
 # GitHub (Linguist): collapse machine-generated files in PR diffs and keep them
 # out of the language stats. -diff also stops git itself diffing the lockfile.
 package-lock.json linguist-generated=true -diff

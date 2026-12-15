@@ -10,5 +10,14 @@
     "UNITTYPE_Advanced",
     "UNITTYPE_FactoryBuild",
     "UNITTYPE_Amphibious"
-  ]
+  ],
+  "model": {
+    "animtree": "/pa/units/addon/r_grug_combat/r_grug_combat_anim_tree.json"
+  },
+  "attachable": {
+    "offsets": {
+      "root": [0, 0, 0],
+      "head": [0, 0, 3.5]
+    }
+  }
 }

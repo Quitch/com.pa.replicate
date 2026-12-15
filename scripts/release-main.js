@@ -1,7 +1,7 @@
 "use strict";
 // npm run release:main [-- --drop-main-commits=<sha>[,<sha>]]
 // Builds the next main commit from develop's committed tree (every pa/**/*.json
-// minified, main's identifier and display name in modinfo.json, and pa/**/*.json in
+// minified, the release identifier and display name in modinfo.json, and pa/**/*.json in
 // .prettierignore), checks it, and moves the local main branch to it. Pushes nothing,
 // and never reads or writes the working tree, which is the live -dev mod folder.
 const fs = require("node:fs");
@@ -167,8 +167,7 @@ function preflight(argv) {
         "; make them agree in the release prep"
     );
   }
-  const mainModinfo = show(originMain, "modinfo.json");
-  const mainVersion = JSON.parse(mainModinfo).version;
+  const mainVersion = JSON.parse(show(originMain, "modinfo.json")).version;
   const order = compareVersions(heading.version, mainVersion);
   if (order === 0) {
     throw new Error("main is already at " + tag);
@@ -195,7 +194,6 @@ function preflight(argv) {
     develop,
     heading,
     localMain,
-    mainModinfo,
     originMain,
     tag,
   };
@@ -257,7 +255,7 @@ function buildMainTree(state, tmp) {
     } else if (entry.path === "modinfo.json") {
       writes.push({
         entry,
-        text: releaseModinfo(blobs.get(entry.oid), state.mainModinfo),
+        text: releaseModinfo(blobs.get(entry.oid)),
       });
     } else if (entry.path === ".prettierignore") {
       writes.push({ entry, text: releasePrettierIgnore(blobs.get(entry.oid)) });
@@ -320,7 +318,7 @@ function main() {
       state.tag +
       "\n\nBuilt by scripts/release-main.js from develop at " +
       short(state.develop) +
-      ": pa/**/*.json\nminified, with main's identifier and display name.\n";
+      ": pa/**/*.json\nminified, with the release identifier and display name.\n";
     const commit = git(
       [
         "commit-tree",

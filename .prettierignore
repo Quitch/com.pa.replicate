@@ -1,2 +1,4 @@
 node_modules
 package-lock.json
+# Replicate's files exactly as it publishes them.
+test/fixtures/

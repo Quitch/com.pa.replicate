@@ -10,6 +10,7 @@ const {
   deriveAll,
 } = require("../scripts/derive-ai.js");
 const { matches } = require("../scripts/lib/unit-types.js");
+const { exists, resolved, spec } = require("../scripts/lib/specs.js");
 
 const AI = path.join(REPO, "pa", "ai");
 const COMMANDER =
@@ -18,7 +19,6 @@ const COMBAT_GRUG = "/pa/units/addon/r_grug_combat/r_grug_combat.json";
 const FACTORY = "/pa/units/addon/factory_1_ai/factory_1_ai.json";
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
-const spec = (specPath) => readJson(path.join(REPO, specPath.slice(1)));
 const walk = (dir) =>
   fs
     .readdirSync(dir, { withFileTypes: true })
@@ -47,14 +47,11 @@ const unitMap = files.find((file) => file.name === "unit_maps/replicate.json")
 // unit types the game gives it. unit_types is an array, so a unit's own list replaces
 // its base_spec's.
 const unitTypes = (specPath) => {
-  for (let at = specPath; at;) {
-    const unit = spec(at);
-    if (unit.unit_types) {
-      return unit.unit_types;
-    }
-    at = unit.base_spec;
+  const types = resolved(specPath, "unit_types");
+  if (!types) {
+    throw new Error(specPath + " has no unit_types");
   }
-  throw new Error(specPath + " has no unit_types");
+  return types;
 };
 const units = [
   COMMANDER,
@@ -112,10 +109,7 @@ describe("Replicate AI files", () => {
     for (const [key, item] of Object.entries(unitMap)) {
       if (item.spec_id) {
         assert.ok(list.includes(item.spec_id), key + ": not in unit_list.json");
-        assert.ok(
-          fs.existsSync(path.join(REPO, item.spec_id.slice(1))),
-          key + ": no file " + item.spec_id
-        );
+        assert.ok(exists(item.spec_id), key + ": no file " + item.spec_id);
       } else {
         assert.ok(matching(item.unit_types).length, key + ": matches no unit");
       }

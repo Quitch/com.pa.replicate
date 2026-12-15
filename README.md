@@ -1,19 +1,21 @@
-# Replicate Faction
+# Replicate AI
 
-A server mod for Planetary Annihilation: TITANS that adds Replicate, a small robot faction. Pick the Replicate commander in the lobby to play it.
+A server mod for Planetary Annihilation: TITANS that lets the AI play Replicate, the small robot faction of the [Replicate](https://github.com/BotWhan/com.pa.replicate) mod by Bot, Taiga, and Bill. Give an AI the Replicate commander in the lobby.
 
-This is Quitch's fork of [BotWhan/com.pa.replicate](https://github.com/BotWhan/com.pa.replicate), the mod by Bot, Taiga, and Bill. [CHANGELOG.md](CHANGELOG.md) lists what the fork changes.
+The mod needs Replicate. Community Mods installs and enables it with this one. Players keep Replicate as it is: this mod adds only what the AI needs, which players do not build.
+
+The AI it teaches is the base game's. A Queller AI given the Replicate commander does nothing.
 
 ## Development
 
-Work happens on `develop`, where the mod's identifier is `pa.mla.unit.replicate-dev`, so a checkout in PA's `server_mods` folder loads beside the released mod. `main` holds releases.
+Work happens on `develop`, where the mod's identifier is `com.pa.quitch.replicate-ai-dev`, so a checkout in PA's `server_mods` folder loads beside the released mod. `main` holds releases.
 
 ```sh
 npm ci --ignore-scripts
 npm run verify
 ```
 
-[CLAUDE.md](CLAUDE.md) describes the layout, the checks, and the release steps.
+[CLAUDE.md](CLAUDE.md) describes the layout, the checks, and the release steps. [docs/ai.md](docs/ai.md) describes how the AI plays.
 
 ## Licence
 

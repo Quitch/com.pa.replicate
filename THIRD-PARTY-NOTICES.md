@@ -7,8 +7,8 @@ This mod is licensed under the MIT License in [`LICENSE`](LICENSE). The files li
 These files are derived from Planetary Annihilation's files, created by Uber Entertainment and owned by Planetary Annihilation Inc. since 2018. The base-game content in them remains under its owner's terms, and the MIT License covers only this mod's changes to it.
 
 - `pa/ai/`: every build entry is a base-game AI entry with its units changed to the faction's, except the two entries in `pa/ai/fabber_builds/replicate/minelayer.json`.
-- `pa/units/addon/r_air_defense/`, `r_artillery/`, `r_mine/`, `r_radar/`, `r_teleporter/`, `r_turret_1/`, `r_umbrella/`, `r_wall/`: each unit file is the base game's file for the unit it copies, with the faction's unit type and other changes.
-- `pa/units/unit_list.json` and `pa/units/commanders/commander_list.json`: the base game's lists with the faction's units added.
+- `pa/units/unit_list.json`: the base game's list with the faction's units added.
+- `pa/units/addon/r_grug_combat/r_grug_combat.json`: its `attachable` block is the base game's Dox's (`assault_bot`).
 
 ## Penchant AI
 

@@ -2,6 +2,8 @@
 
 How the AI plays Replicate, where each of its files comes from, and how to remake them.
 
+The faction is the Replicate mod's (`pa.mla.unit.replicate`), which this mod depends on. This mod ships the AI's files, two units only the AI builds (the Combat Grug and the AI's factory), and the AI's keys on Replicate's commander. Every other unit named here is Replicate's.
+
 ## How the game picks these files
 
 The game reads every file under `pa/ai/unit_maps/`, `pa/ai/fabber_builds/`, `pa/ai/factory_builds/`, `pa/ai/platoon_builds/`, and `pa/ai/platoon_templates/`, in all subfolders, from the base game and from every mod. The Replicate files sit beside the base game's and replace none of them.
@@ -22,7 +24,16 @@ The files are for the base game's AI (`/pa/ai`). The Queller AI reads its own fo
 
 The Wall (`r_wall`) has no key: the base game's own wall entry has priority 0 and is never used.
 
-The AI finds metal spots for the two unit-map keys named by `ai_metal_extractor_names` in the commander's unit file. Both name `ReplicateFactory`. Without them the AI looks for the base game's extractors, which this faction cannot build, and claims no metal spot.
+`ai_metal_extractor_names` in the commander's unit file names the unit-map keys of the faction's basic and advanced metal extractors. Both name `ReplicateFactory`. When the server reads them, its log has `Found faction replacement 'BasicMetalExtractor' => 'ReplicateFactory'`, and the same line for `AdvancedMetalExtractor`. That line is the check that the keys loaded. What the engine does with them is not known. In a test without them (labs 124753, an Absurd AI against an idle commander on The Ardennes), the AI still built its factories on metal spots, as many in the first three and a half minutes as with them.
+
+Replicate's commander has no such keys, so this mod ships a copy of it with them added: the only path both mods ship. The copy has to win, and between server mods the lower `priority` wins. Replicate's is 100. Commander-Merger, which Exiles and Bug Faction depend on, ships its own copy of the commander, without the keys, at 90. This mod's priority is 89.
+
+## The units this mod adds
+
+Players do not build either: the mod gives neither a build bar slot.
+
+- The Combat Grug (`r_grug_combat`) is Replicate's Grug through `base_spec`, with its own `unit_types` (see "Platoons"). It also fixes two things the Grug gets wrong, because the AI builds hundreds of them and each one would log both errors. The Grug can be carried but has no `attachable` block, so the server logs a `Transportable error` for each one; the Combat Grug has the block the base game's Dox carries. The Grug's animation tree has a recoil control for `bone_recoil_gun`, which its model lacks, so the client logs `Could not find bone` for each one; the Combat Grug's `model.animtree` names a copy of the tree without that control. `model` is an object, so the rest of the Grug's model stays.
+- The AI's factory (`factory_1_ai`): see "Factory" below.
 
 ## Where each entry comes from
 
@@ -52,9 +63,9 @@ The base game's energy plant, storage, and advanced extractor entries have no Re
 - `Replicate - Grug` is the base game's `Advanced Bot Fabber` entry. The base game's test `NeedAdvancedBotFabber` counts advanced fabbers against advanced factories, so it is replaced by a count the faction can meet: fewer than two Grugs for each factory on the planet.
 - `Replicate - Combat Grug` is the base game's `Advanced Assault Bot` entry, one priority below the Grug.
 
-The AI builds a factory of its own, `factory_1_ai`, which builds only what it is ordered to build. The player's factory, `factory_1`, carries a repeating Grug order (`initial_build_spec` with a `Continuous` stance). Under the AI that order ran beside the AI's, every factory alternated Grug and Combat Grug whatever these entries said, and the AI had 267 Grugs for 21 factories after 15 minutes.
+The AI builds a factory of its own, `factory_1_ai`, which builds only what it is ordered to build. Replicate's factory, `factory_1`, carries a repeating Grug order (`initial_build_spec` with a `Continuous` stance). Under the AI that order ran beside the AI's, every factory alternated Grug and Combat Grug whatever these entries said, and the AI had 267 Grugs for 21 factories after 15 minutes.
 
-`factory_1_ai` is a whole copy of `factory_1` without the order, with a description that says only the AI builds it. It is not a `base_spec` child: `factory` is an object, objects merge key by key, and a child cannot remove a key its base has. It keeps the factory's strategic icon through `si_name`, and it has no build bar slot, so players do not build it. `test/units.test.js` fails if the two files differ in anything else.
+`factory_1_ai` is a whole copy of Replicate's `factory_1` without the order, with a description that says only the AI builds it. It is not a `base_spec` child: `factory` is an object, objects merge key by key, and a child cannot remove a key its base has. It keeps the factory's strategic icon through `si_name`, and it has no build bar slot, so players do not build it. `test/units.test.js` fails if the two files differ in anything else.
 
 ### Defence, intel, artillery, teleporters
 

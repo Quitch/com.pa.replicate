@@ -1,23 +1,25 @@
 {
-  "identifier": "pa.mla.unit.replicate-dev",
-  "display_name": "Replicate DEV",
-  "description": "Adds a small, robot faction.",
-  "author": "Bot, Taiga, Bill",
+  "identifier": "com.pa.quitch.replicate-ai-dev",
+  "display_name": "Replicate AI DEV",
+  "description": "Lets the AI play the Replicate faction. Needs the Replicate mod.",
+  "author": "Quitch",
   "signature": "not yet implemented",
-  "forum": "https://steamcommunity.com/app/386070/discussions/0/4518883363848096990",
-  "priority": 100,
+  "forum": "https://github.com/Quitch/com.pa.replicate",
+  "priority": 89,
   "icon": "https://raw.githubusercontent.com/BotWhan/Replicate-Faction/main/icon.png",
   "titansOnly": true,
-  "category": ["titans", "in-game", "server", "unit", "expansion"],
-  "scenes": {
-    "shared_build": [
-      "coui://ui/mods/pa.mla.unit.replicate/shared_build/build_bar.js"
-    ],
-    "icon_atlas": ["coui://ui/mods/pa.mla.unit.replicate/icon_atlas/icons.js"],
-    "live_game_build_bar": [
-      "coui://ui/mods/pa.mla.unit.replicate/live_game_build_bar/tabs.js"
-    ]
-  },
+  "category": [
+    "ai",
+    "ki",
+    "ia",
+    "si",
+    "ИИ",
+    "电脑",
+    "電腦",
+    "titans",
+    "skirmish"
+  ],
+  "dependencies": ["pa.mla.unit.replicate"],
   "context": "server",
   "date": "2024-07-22",
   "build": "120799",

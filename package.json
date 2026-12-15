@@ -1,5 +1,5 @@
 {
-  "name": "replicate-faction",
+  "name": "replicate-ai",
   "private": true,
   "scripts": {
     "lint:js": "eslint .",
