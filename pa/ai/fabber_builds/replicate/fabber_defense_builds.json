@@ -7,7 +7,7 @@
       "shared_instance_count": "BasicAirDefense",
       "priority": 261,
       "base_sort": "FromPerimeter",
-      "builders": ["ReplicateGrug"],
+      "builders": ["ReplicateFabberGrug"],
       "build_conditions": [
         [
           {
@@ -154,7 +154,7 @@
       "shared_instance_count": "BasicLandDefense",
       "priority": 261,
       "base_sort": "FromPerimeter",
-      "builders": ["ReplicateGrug"],
+      "builders": ["ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },
@@ -245,7 +245,7 @@
       "shared_instance_count": "BasicAirDefense",
       "priority": 85,
       "base_sort": "FromPerimeter",
-      "builders": ["ReplicateGrug"],
+      "builders": ["ReplicateFabberGrug"],
       "build_conditions": [
         [
           {
@@ -337,7 +337,7 @@
       "shared_instance_count": "BasicAirDefense",
       "priority": 262,
       "base_sort": "FromPerimeter",
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },
@@ -399,7 +399,7 @@
       "shared_instance_count": "BasicLandDefense",
       "priority": 85,
       "base_sort": "FromPerimeter",
-      "builders": ["ReplicateGrug"],
+      "builders": ["ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },
@@ -553,7 +553,7 @@
       "to_build": "ReplicateUmbrella",
       "instance_count": 1,
       "priority": 378,
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },
@@ -641,7 +641,7 @@
       "to_build": "ReplicateUmbrella",
       "instance_count": 1,
       "priority": 386,
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },

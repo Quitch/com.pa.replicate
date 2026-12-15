@@ -4,7 +4,7 @@
       "name": "Replicate - Fabber Assist",
       "instance_count": -1,
       "priority": 1,
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander"],
       "build_conditions": [
         [{ "test_type": "CanAffordBuildDemand" }],
         [
@@ -31,7 +31,7 @@
       "priority": 615,
       "min_num_assisters": 3,
       "max_num_assisters": 5,
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },
@@ -98,7 +98,7 @@
       "priority": 606,
       "min_num_assisters": 1,
       "max_num_assisters": 5,
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },
@@ -134,7 +134,7 @@
       "instance_count": 1,
       "shared_instance_count": "Teleporter",
       "priority": 258,
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "CanAffordBuildDemand" },
@@ -164,7 +164,7 @@
       "instance_count": 1,
       "shared_instance_count": "Teleporter",
       "priority": 380,
-      "builders": ["ReplicateCommander", "ReplicateGrug"],
+      "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "AloneOnPlanet", "boolean": false },
@@ -193,7 +193,7 @@
       "name": "Replicate - Teleport Fabber To Planet",
       "instance_count": 1,
       "priority": 801,
-      "builders": ["ReplicateGrug"],
+      "builders": ["ReplicateFabberGrug"],
       "build_conditions": [
         [
           { "test_type": "PlanetWithoutFabberWithTeleporter", "boolean": true },
