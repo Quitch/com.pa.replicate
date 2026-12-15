@@ -89,10 +89,7 @@ them. Community Mods names each unit in a mod's list from that mod's own files, 
 entry here for a unit of Replicate's would show its path, not its name, on Community
 Mods' Units tab. PA has no way to append to a registry, so the list goes stale when a
 game patch adds a unit. Compare it with the install's `pa_ex1/units/unit_list.json`
-after each patch. A unit that only the labs branch has is listed too: without its line
-nobody can build it on the labs build with the mod on, and on the public build the line
-only logs a missing unit file. `test/registries.test.js` names those units in
-`LABS_ONLY`.
+after each patch.
 
 Replicate's own list is older than the game's, so with Replicate alone on, some base
 game units cannot be built. The merge with this mod's list brings them back.
