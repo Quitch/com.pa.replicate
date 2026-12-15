@@ -5,7 +5,7 @@
   "author": "Quitch",
   "signature": "not yet implemented",
   "forum": "https://github.com/Quitch/com.pa.replicate",
-  "priority": 89,
+  "priority": 100,
   "icon": "https://raw.githubusercontent.com/BotWhan/Replicate-Faction/main/icon.png",
   "titansOnly": true,
   "category": [

@@ -1,8 +1,7 @@
 "use strict";
-// Spec lookup for the tests. PA mounts this mod before Replicate (priority 89 against
-// Replicate's 100), so a path that both ship reads this repo's copy. Replicate's files
-// are test/fixtures/replicate-0.5/: its JSON as Community Mods publishes version 0.5
-// (BotWhan/com.pa.replicate at 53cd4c8).
+// Spec lookup for the tests. The game reads a path from this mod or from Replicate,
+// which ship no path in common. Replicate's files are test/fixtures/replicate-0.5/: its
+// JSON as Community Mods publishes version 0.5 (BotWhan/com.pa.replicate at 53cd4c8).
 const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("./commands.js");
@@ -45,6 +44,7 @@ function resolved(specPath, key) {
 
 module.exports = {
   exists: exists,
+  inReplicate: inReplicate,
   inRepo: inRepo,
   replicateSpec: replicateSpec,
   resolved: resolved,

@@ -4,16 +4,22 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("../scripts/lib/commands.js");
-const { inRepo, replicateSpec, spec } = require("../scripts/lib/specs.js");
+const { inReplicate, inRepo, spec } = require("../scripts/lib/specs.js");
 
 const GRUG = "/pa/units/addon/r_grug/r_grug.json";
 const COMBAT_GRUG = "/pa/units/addon/r_grug_combat/r_grug_combat.json";
 const FACTORY = "/pa/units/addon/factory_1/factory_1.json";
 const AI_FACTORY = "/pa/units/addon/factory_1_ai/factory_1_ai.json";
-const COMMANDER =
-  "/pa/units/commanders/replicate_commander_1/replicate_commander_1.json";
 
 const unitList = () => spec("/pa/units/unit_list.json").units;
+const walk = (dir) =>
+  fs
+    .readdirSync(dir, { withFileTypes: true })
+    .flatMap((entry) =>
+      entry.isDirectory()
+        ? walk(path.join(dir, entry.name))
+        : [path.join(dir, entry.name)]
+    );
 const hasBuildBarIcon = (specPath) =>
   fs.existsSync(
     path.join(REPO, specPath.slice(1).replace(/\.json$/, "_icon_buildbar.png"))
@@ -127,18 +133,15 @@ describe("AI factory", () => {
   });
 });
 
-describe("commander", () => {
-  // The mod ships the commander only for this key. A player's commander is otherwise
-  // Replicate's, and the AI's two extractor keys change nothing a player sees.
-  it("is Replicate's commander with the AI's metal extractor keys", () => {
-    const replicate = replicateSpec(COMMANDER);
-    assert.equal(replicate.ai_metal_extractor_names, undefined);
-    assert.deepEqual(spec(COMMANDER), {
-      ...replicate,
-      ai_metal_extractor_names: {
-        basic: "ReplicateFactory",
-        advanced: "ReplicateFactory",
-      },
-    });
+describe("load order", () => {
+  // Between server mods that ship one path, the lower priority wins. This mod has
+  // Replicate's priority, so it must not ship one of Replicate's paths. The unit list
+  // is the exception: Community Mods merges the lists into a mod that mounts first.
+  // The fixture holds Replicate's JSON only, so other files are not checked.
+  it("ships no file at a path where Replicate ships JSON", () => {
+    const shared = walk(path.join(REPO, "pa"))
+      .map((file) => "/" + path.relative(REPO, file).replace(/\\/g, "/"))
+      .filter(inReplicate);
+    assert.deepEqual(shared, ["/pa/units/unit_list.json"]);
   });
 });

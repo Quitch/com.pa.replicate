@@ -10,7 +10,12 @@ const {
   deriveAll,
 } = require("../scripts/derive-ai.js");
 const { matches } = require("../scripts/lib/unit-types.js");
-const { exists, resolved, spec } = require("../scripts/lib/specs.js");
+const {
+  exists,
+  replicateSpec,
+  resolved,
+  spec,
+} = require("../scripts/lib/specs.js");
 
 const AI = path.join(REPO, "pa", "ai");
 const COMMANDER =
@@ -104,11 +109,15 @@ describe("Replicate AI files", () => {
     assert.equal(new Set(names).size, names.length);
   });
 
-  it("maps each unit-map key to a unit in the unit list", () => {
-    const list = readJson(path.join(REPO, "pa/units/unit_list.json")).units;
+  // Community Mods merges this mod's unit list with Replicate's.
+  it("maps each unit-map key to a unit in the merged unit list", () => {
+    const list = [
+      ...readJson(path.join(REPO, "pa/units/unit_list.json")).units,
+      ...replicateSpec("/pa/units/unit_list.json").units,
+    ];
     for (const [key, item] of Object.entries(unitMap)) {
       if (item.spec_id) {
-        assert.ok(list.includes(item.spec_id), key + ": not in unit_list.json");
+        assert.ok(list.includes(item.spec_id), key + ": in neither unit list");
         assert.ok(exists(item.spec_id), key + ": no file " + item.spec_id);
       } else {
         assert.ok(matching(item.unit_types).length, key + ": matches no unit");
@@ -169,15 +178,10 @@ describe("Replicate AI files", () => {
     );
   });
 
-  // The engine reads the two extractor keys from the commander, and looks each up in
-  // the unit map. Without them it looks for the base game's extractors, and an AI
-  // that cannot build those never claims a metal spot.
-  it("tells the AI that the factory is the faction's metal extractor", () => {
-    const names = spec(COMMANDER).ai_metal_extractor_names;
-    assert.deepEqual(Object.keys(names).sort(), ["advanced", "basic"]);
-    for (const key of Object.values(names)) {
-      assert.equal(unitMap[key].spec_id, FACTORY);
-    }
+  // The factory takes the metal extractor's place in the extractor entries, which
+  // look for a free metal spot.
+  it("puts the factory on a metal spot", () => {
+    assert.equal(unitMap.ReplicateFactory.spec_id, FACTORY);
     assert.ok(spec(FACTORY).feature_requirements.includes("metal_spot"));
   });
 

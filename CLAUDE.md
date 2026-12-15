@@ -28,7 +28,7 @@ is one.
 
 ## Layout
 
-- `modinfo.json`: context `server`, priority 89, `dependencies` naming Replicate. It has
+- `modinfo.json`: context `server`, priority 100, `dependencies` naming Replicate. It has
   no `scenes`: the mod ships no scripts.
 - `pa/ai/`: the AI's files for the faction: a unit map, fabber builds, and factory
   builds, in files and folders named `replicate`. `scripts/derive-ai.js` writes every
@@ -43,25 +43,21 @@ is one.
 - `pa/units/addon/factory_1_ai/`: the AI's factory. It is Replicate's `factory_1`
   without the repeating Grug order. It is a whole copy, not a `base_spec` child, so
   `test/units.test.js` compares it with Replicate's file.
-- `pa/units/commanders/replicate_commander_1/replicate_commander_1.json`: Replicate's
-  commander with `ai_metal_extractor_names` added, which tells the AI that the factory
-  is the faction's metal extractor. It is the one file this mod ships at a path
-  Replicate also ships.
-- `pa/units/unit_list.json`: the base game's unit list with Replicate's units and this
-  mod's two added (see "Unit list").
+- `pa/units/unit_list.json`: the base game's unit list with this mod's two units added
+  (see "Unit list").
 - `test/fixtures/replicate-0.5/`: Replicate's JSON files exactly as Community Mods
   publishes version 0.5. The tests read Replicate's units from here. Prettier leaves the
   folder alone; never reformat it.
 
 ## Load order
 
-Replicate and this mod both ship
-`pa/units/commanders/replicate_commander_1/replicate_commander_1.json`. Where two
-server mods ship one path, the mod with the lower `priority` mounts first and wins.
-Commander-Merger (priority 90, which Exiles and Bug Faction depend on) ships a copy of
-Replicate's commander without the AI's keys, so this mod's priority must stay below 90.
-At 90 or more, Commander-Merger's copy wins whenever it is on, and the server log has
-no `Found faction replacement` line (see `docs/ai.md`).
+Apart from the unit list, which Community Mods merges (see "Unit list"), this mod ships
+no file at a path that Replicate ships. So the order in which the two mount does not
+matter, and its priority is Replicate's, 100. Keep it so. Where two server mods ship one
+path, the mod with the lower `priority` mounts first and wins, and other mods ship
+copies of Replicate's files: Commander-Merger (priority 90, which Exiles and Bug Faction
+depend on) ships Replicate's commander. `test/units.test.js` fails if the mod ships a
+file at a path where Replicate ships JSON.
 
 ## Unit files
 
@@ -77,16 +73,17 @@ no `Found faction replacement` line (see `docs/ai.md`).
 
 ## Unit list
 
-Community Mods merges the `unit_list.json` of every server mod that is on (its "merge
-unit lists" setting, on by default). With the merge off it uses the whole list of the
-active unit mod with the lowest priority. That is this one, unless another unit mod
-below 89 is on: then the AI has no Combat Grug or factory. The list is therefore
-complete: the base game's units, Replicate's, and this mod's. PA has no way to append to
-a registry, so the list goes stale when a game patch adds a unit. Compare it with the
-install's `pa_ex1/units/unit_list.json` after each patch. A unit that only the labs
-branch has is listed too: without its line nobody can build it on the labs build with
-the mod on, and on the public build the line only logs a missing unit file.
-`test/registries.test.js` names those units in `LABS_ONLY`.
+Community Mods merges the `unit_list.json` of every server mod that is on. Its setting
+to stop the merge is a leftover with no control in its UI. The list holds the base
+game's units and this mod's two, and none of Replicate's: Replicate's own list names
+them. Community Mods names each unit in a mod's list from that mod's own files, so an
+entry here for a unit of Replicate's would show its path, not its name, on Community
+Mods' Units tab. PA has no way to append to a registry, so the list goes stale when a
+game patch adds a unit. Compare it with the install's `pa_ex1/units/unit_list.json`
+after each patch. A unit that only the labs branch has is listed too: without its line
+nobody can build it on the labs build with the mod on, and on the public build the line
+only logs a missing unit file. `test/registries.test.js` names those units in
+`LABS_ONLY`.
 
 Replicate's own list is older than the game's, so with Replicate alone on, some base
 game units cannot be built. The merge with this mod's list brings them back.
@@ -184,7 +181,7 @@ get no entry.
 
 MIT. `LICENSE` carries the original's copyright line (2024 BotWhan) and this fork's
 (2026 Quitch); the MIT licence requires the original notice in every copy, and the
-commander, the Combat Grug, and the AI factory are made from Replicate's files, so keep
+Combat Grug and the AI factory are made from Replicate's files, so keep
 both. `THIRD-PARTY-NOTICES.md` ships with the mod as well. It lists the files made from
 the base game's files and from Penchant AI's, with Penchant AI's copyright line and
 licence text. Change it with any change to where those files come from.
