@@ -142,10 +142,11 @@ describe("AI factory", () => {
   });
 });
 
-// From build 124753 each base-game unit has an events.captured effect, and no base spec
-// has one, so a unit made from Replicate's has none. The base game sizes the effect by
-// the larger of mesh_bounds x and y, over 10 for a unit and 20 for a structure, between
-// 0.4 and 5.0. Its Dox and Nuclear Missile Launcher are the sizes of these two units.
+// From build 124753 each base-game unit has an events.captured effect. Only the
+// commanders' base spec has one, so Replicate's other units have none. Most base-game
+// units size it by the larger of mesh_bounds x and y, over 10 for a land unit and 20
+// for a structure, between 0.4 and 5.0 (see CLAUDE.md for the rest of the rule). The
+// Dox and Nuclear Missile Launcher, the sizes of these two units, follow it.
 function stockCaptureEffect(specPath) {
   const structure = resolved(specPath, "unit_types").includes(
     "UNITTYPE_Structure"

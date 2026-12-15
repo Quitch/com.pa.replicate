@@ -70,12 +70,15 @@ file at a path where Replicate ships JSON.
 - A unit's strategic icon is `icon_si_<si_name>.png`, and `si_name` defaults to the
   unit file's name. The mod ships no icons, so each of its units must resolve to a
   name that Replicate's icon_atlas script adds. `test/registries.test.js` checks it.
-- From build 124753 each base-game unit sets a capture effect, `events.captured`, in
-  its own file; no base spec has one, and Replicate's units have none. Each unit of
-  this mod sets one the base game's way: `capture_fx_structure.pfx` for a structure,
-  `capture_fx.pfx` otherwise, and a scale of the larger of `mesh_bounds` x and y over
-  20 for a structure or 10 otherwise, between 0.4 and 5.0, to two decimals.
-  `test/units.test.js` checks it.
+- From build 124753 each base-game unit has a capture effect, `events.captured`. The
+  commanders get theirs from `base_commander`. Every other unit sets it in its own
+  file, because no other base spec has one, so Replicate's other units have none. Each
+  unit of this mod sets one by the size rule that most base-game units follow: the
+  larger of `mesh_bounds` x and y over 20 for a structure, 30 for a mobile naval
+  unit, or 10 otherwise, between 0.4 and 5.0, to two decimals, with
+  `capture_fx_structure.pfx`, `capture_fx_naval.pfx`, or `capture_fx.pfx`. Some
+  base-game units differ from the rule (orbital units, for one), so check the closest
+  one before you size a new unit. `test/units.test.js` checks this mod's two units.
 
 ## Unit list
 
