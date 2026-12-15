@@ -410,7 +410,9 @@ async function main(argv) {
   const check = argv.includes("--check");
   const prettier = require("prettier");
   const files = deriveAll(mediaDir(argv));
-  const stale = [];
+  // Before the writes: on a case-insensitive file system a write to a name that
+  // differs only in case lands in the old file, which the sweep would then delete.
+  const stale = removeUnwritten(files, check);
   for (const [file, data] of Object.entries(files)) {
     const target = path.join(OUT, file);
     const text = await prettier.format(JSON.stringify(data), {
@@ -430,7 +432,6 @@ async function main(argv) {
       fs.writeFileSync(target, text);
     }
   }
-  stale.push(...removeUnwritten(files, check));
   const total = Object.keys(files).length;
   if (check && stale.length) {
     throw new Error(
