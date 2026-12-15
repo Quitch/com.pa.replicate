@@ -6,6 +6,7 @@
 - The AI can play Replicate. It expands with factories, builds defences and radar, lays mines, and attacks with Combat Grugs
 - A factory no longer builds Grugs by itself. Order Grugs from it as from any other factory
 - A Pelican can carry a Grug
+- The build bar tabs for Replicate units have names
 
 ## v0.5 - 2024-07-22
 

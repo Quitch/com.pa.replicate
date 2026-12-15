@@ -22,8 +22,8 @@ is one.
 
 ## Layout
 
-- `modinfo.json`: context `server`. Two scenes load a script each: `shared_build` and
-  `icon_atlas`.
+- `modinfo.json`: context `server`. Three scenes load a script each: `shared_build`,
+  `icon_atlas`, and `live_game_build_bar`.
 - `pa/units/addon/`: the faction's units. Every one carries `UNITTYPE_Custom5` where a
   base-game unit carries `UNITTYPE_Custom58`, and the faction's builders build
   `Custom5` units only, so neither side can build the other's units.
@@ -55,7 +55,8 @@ is one.
   `pa/units/commanders/commander_list.json` after each patch. A unit that only the labs
   branch has must not be added until the public build has it.
 - `ui/mods/pa.mla.unit.replicate/`: the scene scripts, in one folder for each scene:
-  `shared_build/build_bar.js` and `icon_atlas/icons.js`. The directory keeps the
+  `shared_build/build_bar.js`, `icon_atlas/icons.js`, and
+  `live_game_build_bar/tabs.js`. The directory keeps the
   release identifier on both branches; `modinfo.json`'s scene URLs name it.
 - `ui/main/atlas/icon_atlas/img/strategic_icons/`: one `icon_si_<si_name>.png` for each
   unit.
@@ -69,6 +70,12 @@ is one.
   `unit_types`, `tools`, or `recon.observer.items` must list every entry it keeps.
 - The build bar shows a unit only if `shared_build/build_bar.js` gives it a tab, row,
   and column. A unit a builder can build but that has no slot is invisible to players.
+- The build bar keeps one unit for each tab, row, and column, for every faction
+  together. The faction's units therefore have tabs of their own (`grug`, `build`,
+  `gruglike`) and must never take a slot in one of the game's tabs: the base-game unit
+  in that slot would vanish from every player's build bar. The build bar labels only
+  the tabs it knows, so `live_game_build_bar/tabs.js` adds the faction's three with
+  their labels.
 - A unit's strategic icon is `icon_si_<si_name>.png`, and `si_name` defaults to the
   unit file's name. `icon_atlas/icons.js` must list the name.
 

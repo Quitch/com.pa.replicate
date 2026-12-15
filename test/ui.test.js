@@ -52,6 +52,10 @@ describe("scene scripts", () => {
       model: { strategicIcons: observable([]) },
     });
     assert.deepEqual(Object.keys(icons.sandbox).sort(), ["console", "model"]);
+    const tabs = run("live_game_build_bar", {
+      model: { BuildSet: { tabsTemplate: [] } },
+    });
+    assert.deepEqual(Object.keys(tabs.sandbox).sort(), ["console", "model"]);
     const build = run("shared_build", {
       _: { assign: Object.assign },
       Build: { HotkeyModel: { SpecIdToGridMap: {} } },
@@ -133,6 +137,38 @@ describe("shared_build script", () => {
       _: { assign: Object.assign },
       Build: {},
     });
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /^Replicate: /);
+  });
+});
+
+describe("live_game_build_bar script", () => {
+  const template = () => GAME_TABS.map((tab) => [tab, "!LOC:" + tab]);
+  const buildTabs = () => {
+    const map = {};
+    run("shared_build", {
+      _: { assign: Object.assign },
+      Build: { HotkeyModel: { SpecIdToGridMap: map } },
+    });
+    return [...new Set(Object.values(map).map(([tab]) => tab))];
+  };
+
+  // A tab the build bar does not know gets no label.
+  it("labels every tab the build map uses, after the game's tabs", () => {
+    const model = { BuildSet: { tabsTemplate: template() } };
+    const { errors } = run("live_game_build_bar", { model });
+    assert.deepEqual(errors, []);
+    const tabs = model.BuildSet.tabsTemplate;
+    assert.deepEqual(tabs.slice(0, GAME_TABS.length), template());
+    const added = tabs.slice(GAME_TABS.length);
+    assert.deepEqual(added.map(([tab]) => tab).sort(), buildTabs().sort());
+    for (const [tab, label] of added) {
+      assert.match(label, /^!LOC:\w+$/, tab);
+    }
+  });
+
+  it("reports a failure under the mod's name and does not throw", () => {
+    const { errors } = run("live_game_build_bar", { model: {} });
     assert.equal(errors.length, 1);
     assert.match(errors[0], /^Replicate: /);
   });
