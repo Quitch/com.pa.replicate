@@ -179,7 +179,9 @@ describe("isMinifiedOnMain", () => {
     assert.ok(!isMinifiedOnMain("modinfo.json"));
     assert.ok(!isMinifiedOnMain("package.json"));
     assert.ok(
-      !isMinifiedOnMain("ui/mods/pa.mla.unit.replicate/shared_build.js")
+      !isMinifiedOnMain(
+        "ui/mods/pa.mla.unit.replicate/shared_build/build_bar.js"
+      )
     );
   });
 });

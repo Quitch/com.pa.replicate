@@ -10,8 +10,10 @@
   "titansOnly": true,
   "category": ["titans", "in-game", "server", "unit", "expansion"],
   "scenes": {
-    "shared_build": ["coui://ui/mods/pa.mla.unit.replicate/shared_build.js"],
-    "icon_atlas": ["coui://ui/mods/pa.mla.unit.replicate/icon_atlas.js"]
+    "shared_build": [
+      "coui://ui/mods/pa.mla.unit.replicate/shared_build/build_bar.js"
+    ],
+    "icon_atlas": ["coui://ui/mods/pa.mla.unit.replicate/icon_atlas/icons.js"]
   },
   "context": "server",
   "date": "2024-07-22",
