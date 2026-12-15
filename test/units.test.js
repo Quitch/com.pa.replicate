@@ -4,41 +4,48 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("../scripts/lib/commands.js");
+const { inRepo, replicateSpec, spec } = require("../scripts/lib/specs.js");
 
 const GRUG = "/pa/units/addon/r_grug/r_grug.json";
 const COMBAT_GRUG = "/pa/units/addon/r_grug_combat/r_grug_combat.json";
 const FACTORY = "/pa/units/addon/factory_1/factory_1.json";
 const AI_FACTORY = "/pa/units/addon/factory_1_ai/factory_1_ai.json";
+const COMMANDER =
+  "/pa/units/commanders/replicate_commander_1/replicate_commander_1.json";
 
-const read = (file) => fs.readFileSync(path.join(REPO, file), "utf8");
-const spec = (specPath) => JSON.parse(read(specPath.slice(1)));
 const unitList = () => spec("/pa/units/unit_list.json").units;
 const hasBuildBarIcon = (specPath) =>
   fs.existsSync(
     path.join(REPO, specPath.slice(1).replace(/\.json$/, "_icon_buildbar.png"))
   );
 
-// Only the AI builds these, so the build bar must have no slot for them.
-const assertNoBuildBarSlot = (specPath) => {
-  const dir = path.join(REPO, "ui", "mods", "pa.mla.unit.replicate");
-  const name = path.basename(specPath, ".json");
-  for (const file of fs.readdirSync(dir, { recursive: true })) {
-    if (String(file).endsWith(".js")) {
-      assert.doesNotMatch(
-        read(path.join("ui/mods/pa.mla.unit.replicate", String(file))),
-        new RegExp(name),
-        String(file)
-      );
+describe("the mod's own units", () => {
+  // Only the AI builds them. A unit shows on the build bar only if a scene script
+  // gives it a slot, and the mod has no scene scripts.
+  it("have no build bar slot", () => {
+    const modinfo = JSON.parse(
+      fs.readFileSync(path.join(REPO, "modinfo.json"), "utf8")
+    );
+    assert.equal(modinfo.scenes, undefined);
+    assert.ok(!fs.existsSync(path.join(REPO, "ui")));
+  });
+
+  it("are in the unit list, with the icon the game shows for a selected unit", () => {
+    for (const specPath of [COMBAT_GRUG, AI_FACTORY]) {
+      assert.ok(inRepo(specPath), specPath);
+      assert.ok(unitList().includes(specPath), specPath);
+      assert.ok(hasBuildBarIcon(specPath), specPath);
     }
-  }
-};
+  });
+});
 
 describe("Combat Grug", () => {
   const grug = spec(GRUG);
   const combat = spec(COMBAT_GRUG);
 
-  it("inherits from the Grug", () => {
+  it("inherits from Replicate's Grug", () => {
     assert.equal(combat.base_spec, GRUG);
+    assert.ok(!inRepo(GRUG));
   });
 
   // unit_types is an array, so the engine replaces the Grug's list with this one
@@ -56,25 +63,43 @@ describe("Combat Grug", () => {
     );
   });
 
-  it("changes nothing else but its name and description", () => {
+  it("changes nothing else but its name, description, animation, and attachable block", () => {
     assert.deepEqual(Object.keys(combat).sort(), [
+      "attachable",
       "base_spec",
       "description",
       "display_name",
+      "model",
       "unit_types",
+    ]);
+    assert.deepEqual(Object.keys(combat.model), ["animtree"]);
+  });
+
+  // The Grug is transportable with no attachable block, so the server logs a
+  // "Transportable error" for each one. model is an object, so the Combat Grug's
+  // animtree replaces the Grug's and keeps the rest of its model.
+  it("carries the attachable block the Grug lacks", () => {
+    assert.equal(grug.attachable, undefined);
+    assert.deepEqual(Object.keys(combat.attachable.offsets).sort(), [
+      "head",
+      "root",
     ]);
   });
 
-  it("is in the unit list", () => {
-    assert.ok(unitList().includes(COMBAT_GRUG));
-  });
-
-  it("has the icon the game shows for a selected unit", () => {
-    assert.ok(hasBuildBarIcon(COMBAT_GRUG));
-  });
-
-  it("has no build bar slot", () => {
-    assertNoBuildBarSlot(COMBAT_GRUG);
+  // The Grug's model has no bone_recoil_gun, so its recoil control makes the client
+  // log "Could not find bone" for each unit.
+  it("animates as the Grug, without the recoil control for a bone the model lacks", () => {
+    const isRecoil = (control) =>
+      control.type === "recoil" && control.bone === "bone_recoil_gun";
+    const tree = spec(combat.model.animtree);
+    const grugTree = spec(grug.model.animtree);
+    assert.equal(grugTree.skeleton_controls.filter(isRecoil).length, 1);
+    assert.deepEqual(tree, {
+      ...grugTree,
+      skeleton_controls: grugTree.skeleton_controls.filter(
+        (control) => !isRecoil(control)
+      ),
+    });
   });
 });
 
@@ -82,9 +107,10 @@ describe("AI factory", () => {
   const factory = spec(FACTORY);
   const aiFactory = spec(AI_FACTORY);
 
-  // A player's factory repeats a Grug order from the moment it is complete. Under the
+  // Replicate's factory repeats a Grug order from the moment it is complete. Under the
   // AI that order ran beside the AI's own, so the AI builds a factory without it.
-  it("is the factory without the repeating Grug order", () => {
+  it("is Replicate's factory without the repeating Grug order", () => {
+    assert.ok(!inRepo(FACTORY));
     assert.equal(factory.factory.initial_build_spec, GRUG);
     assert.equal(factory.factory.default_build_stance, "Continuous");
     const expected = structuredClone(factory);
@@ -99,16 +125,20 @@ describe("AI factory", () => {
   it("shows the factory's strategic icon", () => {
     assert.equal(aiFactory.si_name, "factory_1");
   });
+});
 
-  it("is in the unit list", () => {
-    assert.ok(unitList().includes(AI_FACTORY));
-  });
-
-  it("has the icon the game shows for a selected unit", () => {
-    assert.ok(hasBuildBarIcon(AI_FACTORY));
-  });
-
-  it("has no build bar slot", () => {
-    assertNoBuildBarSlot(AI_FACTORY);
+describe("commander", () => {
+  // The mod ships the commander only for this key. A player's commander is otherwise
+  // Replicate's, and the AI's two extractor keys change nothing a player sees.
+  it("is Replicate's commander with the AI's metal extractor keys", () => {
+    const replicate = replicateSpec(COMMANDER);
+    assert.equal(replicate.ai_metal_extractor_names, undefined);
+    assert.deepEqual(spec(COMMANDER), {
+      ...replicate,
+      ai_metal_extractor_names: {
+        basic: "ReplicateFactory",
+        advanced: "ReplicateFactory",
+      },
+    });
   });
 });
