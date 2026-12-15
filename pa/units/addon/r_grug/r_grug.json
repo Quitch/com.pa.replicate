@@ -31,6 +31,7 @@
     "ORDER_Use"
   ],
   "transportable": { "size": 1 },
+  "attachable": { "offsets": { "root": [0, 0, 0], "head": [0, 0, 3.5] } },
   "navigation": {
     "type": "amphibious",
     "acceleration": 120,
