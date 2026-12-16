@@ -1,7 +1,7 @@
 {
   "base_spec": "/pa/units/addon/r_grug/r_grug.json",
-  "display_name": "Combat Grug",
-  "description": "!LOC:Combat Grug - Guh! A Grug that is not a fabber. Only the AI builds it.",
+  "display_name": "Grug",
+  "description": "!LOC:Grug - Guh?.",
   "unit_types": [
     "UNITTYPE_Custom5",
     "UNITTYPE_Bot",

@@ -74,7 +74,15 @@ describe("Combat Grug", () => {
     );
   });
 
-  it("changes nothing else but its name, description, animation, attachable block, and capture effect", () => {
+  // Players cannot tell it from a Grug. The name and description are written out:
+  // Community Mods reads a mod's unit file without its base_spec, and a unit with no
+  // display_name stops it loading any of the mod's unit names.
+  it("has the Grug's name and description", () => {
+    assert.equal(combat.display_name, grug.display_name);
+    assert.equal(combat.description, grug.description);
+  });
+
+  it("changes nothing else but its animation, attachable block, and capture effect", () => {
     assert.deepEqual(Object.keys(combat).sort(), [
       "attachable",
       "base_spec",

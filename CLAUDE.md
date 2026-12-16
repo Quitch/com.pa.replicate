@@ -37,7 +37,8 @@ is one.
   touching the AI. There are no platoon files: the base game's land platoons take Combat
   Grugs.
 - `pa/units/addon/r_grug_combat/`: the Combat Grug, the AI's army unit. It is
-  Replicate's Grug (`base_spec`) without `UNITTYPE_Fabber` and `UNITTYPE_Construction`.
+  Replicate's Grug (`base_spec`) without `UNITTYPE_Fabber` and `UNITTYPE_Construction`,
+  and with the Grug's name and description, so players see a Grug.
   It also carries an `attachable` block and its own animation tree, which Replicate's
   Grug lacks or gets wrong (see `docs/ai.md`), and a capture effect (see "Unit files").
 - `pa/units/addon/factory_1_ai/`: the AI's factory. It is Replicate's `factory_1`
