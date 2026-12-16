@@ -65,7 +65,7 @@ The base game's energy plant, storage, and advanced extractor entries have no Re
 
 The AI builds a factory of its own, `factory_1_ai`, which builds only what it is ordered to build. Replicate's factory, `factory_1`, carries a repeating Grug order (`initial_build_spec` with a `Continuous` stance). Under the AI that order ran beside the AI's, every factory alternated Grug and Combat Grug whatever these entries said, and the AI had 267 Grugs for 21 factories after 15 minutes.
 
-`factory_1_ai` is a whole copy of Replicate's `factory_1` without the order, with a description that says only the AI builds it. It is not a `base_spec` child: `factory` is an object, objects merge key by key, and a child cannot remove a key its base has. It keeps the factory's strategic icon through `si_name`, and it has no build bar slot, so players do not build it. It also has the base game's capture effect, which Replicate's factory lacks. `test/units.test.js` fails if the two files differ in anything else.
+`factory_1_ai` is a whole copy of Replicate's `factory_1` without the order. It keeps the factory's name and description, so a player sees Replicate's factory. It is not a `base_spec` child: `factory` is an object, objects merge key by key, and a child cannot remove a key its base has. It keeps the factory's strategic icon through `si_name`, and it has no build bar slot, so players do not build it. It also has the base game's capture effect, which Replicate's factory lacks. `test/units.test.js` fails if the two files differ in anything else.
 
 ### Defence, intel, artillery, teleporters
 
