@@ -89,7 +89,8 @@ const dropTests = (entry, match) => {
     group.filter((condition) => !match(condition))
   );
 };
-// Fails when nothing matches, so a game patch that renames the test is caught. The
+// Fails unless exactly one condition matches, so a game patch that renames or adds the
+// test is caught. The
 // replacement is a condition, or a function of the condition it replaces.
 const swapTest = (entry, match, replacement) => {
   let swapped = 0;
@@ -104,8 +105,8 @@ const swapTest = (entry, match, replacement) => {
         : replacement;
     })
   );
-  if (swapped === 0) {
-    throw new Error(entry.name + " has no test to swap");
+  if (swapped !== 1) {
+    throw new Error(entry.name + " has " + swapped + " tests to swap, not 1");
   }
 };
 
@@ -213,7 +214,8 @@ const PLAN = {
           (condition) =>
             condition.test_type === "UnitCountInBase" &&
             condition.unit_type_string0 ===
-              "Structure & (EnergyProduction | Factory)",
+              "Structure & (EnergyProduction | Factory)" &&
+            condition.compare0 === ">=",
           (condition) => ({ ...condition, value0: 2 })
         );
       },
