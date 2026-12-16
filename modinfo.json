@@ -22,6 +22,6 @@
   "dependencies": ["pa.mla.unit.replicate"],
   "context": "server",
   "date": "2024-07-22",
-  "build": "120799",
-  "version": "0.5"
+  "build": "124754",
+  "version": "1.0.0"
 }
