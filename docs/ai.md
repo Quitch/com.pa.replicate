@@ -14,15 +14,15 @@ The files are for the base game's AI (`/pa/ai`). The Queller AI reads its own fo
 
 ## What the faction gives the AI
 
-| Unit                          | Unit-map key                                                                                                                                           | The AI uses it as                                                                                             |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Commander                     | `ReplicateCommander`                                                                                                                                   | A builder of factories, defences, radar, and teleporters                                                      |
-| Factory (`factory_1_ai`)      | `ReplicateFactory`                                                                                                                                     | The metal extractor and the only factory. It must stand on a metal spot                                       |
-| Grug (`r_grug`)               | `ReplicateGrug`                                                                                                                                        | The fabber. It builds every structure and lays the mines                                                      |
-| Combat Grug (`r_grug_combat`) | `ReplicateCombatGrug`                                                                                                                                  | The army. It is the Grug without `UNITTYPE_Fabber` and `UNITTYPE_Construction`, so the AI puts it in platoons |
-| Structures                    | `ReplicateLandDefense`, `ReplicateAirDefense`, `ReplicateUmbrella`, `ReplicateRadar`, `ReplicateArtillery`, `ReplicateTeleporter`, `ReplicateLandMine` | The same roles as the base game's units they are copies of                                                    |
+| Unit                          | Unit-map key                                                                                                                      | The AI uses it as                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Commander                     | `ReplicateCommander`                                                                                                              | A builder of factories, defences, radar, and teleporters                                                      |
+| Factory (`factory_1_ai`)      | `ReplicateFactory`                                                                                                                | The metal extractor and the only factory. It must stand on a metal spot                                       |
+| Grug (`r_grug`)               | `ReplicateGrug`                                                                                                                   | The fabber. It builds every structure the AI uses                                                             |
+| Combat Grug (`r_grug_combat`) | `ReplicateCombatGrug`                                                                                                             | The army. It is the Grug without `UNITTYPE_Fabber` and `UNITTYPE_Construction`, so the AI puts it in platoons |
+| Structures                    | `ReplicateLandDefense`, `ReplicateAirDefense`, `ReplicateUmbrella`, `ReplicateRadar`, `ReplicateArtillery`, `ReplicateTeleporter` | The same roles as the base game's units they are copies of                                                    |
 
-The Wall (`r_wall`) has no key: the base game's own wall entry has priority 0 and is never used.
+The Wall (`r_wall`) has no key: the base game's own wall entry has priority 0 and is never used. The Land Mine (`r_mine`) has no key either: Replicate gives players no build bar slot for it, so the AI does not build it.
 
 A commander's unit file can name the unit-map keys of its faction's basic and advanced metal extractors in `ai_metal_extractor_names`. When the server reads them, its log has a `Found faction replacement 'BasicMetalExtractor' => ...` line. What the engine does with them is not known. Replicate's commander has none, and this mod does not add them: that takes a copy of Replicate's commander, which goes stale when Replicate changes it and must win over Commander-Merger's copy. The AI claims metal spots without them. On labs 124753, an Absurd AI against an idle commander on The Ardennes built its factories as fast without them as with them: 15 at 9:40 in two games without them, and in one with them. For the attack, see "What a game looks like".
 
@@ -35,7 +35,7 @@ Players do not build either: the mod gives neither a build bar slot.
 
 ## Where each entry comes from
 
-`scripts/derive-ai.js` writes every file under `pa/ai/`. Each Replicate entry is one base-game entry, or one Penchant AI entry, with its unit-map keys and unit-type expressions changed to the faction's and the further edits listed here. The script's `PLAN` table is the full list; this section explains the edits.
+`scripts/derive-ai.js` writes every file under `pa/ai/`. Each Replicate entry is one base-game entry, with its unit-map keys and unit-type expressions changed to the faction's and the further edits listed here. The script's `PLAN` table is the full list; this section explains the edits.
 
 The base-game entries are read from the game install: `pa_ex1/ai/` where a file exists there, `pa/ai/` otherwise. The files in this repository were made from build 124753, a labs build; build 124751 gave the same files. They use no build condition that the public build (124731) lacks.
 
@@ -69,17 +69,6 @@ The AI builds a factory of its own, `factory_1_ai`, which builds only what it is
 
 `fabber_defense_builds.json`, `fabber_intel_builds.json`, `fabber_offense_builds.json`, and `fabber_misc_builds.json` hold the base game's entries for the single laser tower, the missile tower, the Umbrella, the radar, the Holkins, the teleporter, fabber assistance, and fabbers teleporting to another planet. Only the keys and expressions change.
 
-### Mines: `fabber_builds/replicate/minelayer.json`
-
-The two entries are Penchant AI's `Minelayer - Basic Mine Defense - Field` and `Minelayer - Basic Mine Defense - Mex` (`scripts/ai-sources/penchant_fabber_minelayer.json` is Penchant's file at commit `e80d2e9`, under the MIT License), with these changes:
-
-- The `HasPersonalityTag Minelayer` test is removed, so every AI that plays Replicate lays mines.
-- The builder is the Grug. Penchant uses the combat fabber, and the faction has none.
-- `instance_count` is 1 and both entries share one count, so one Grug lays mines at a time. Penchant puts no limit on the entries and builds a few combat fabbers for the job. Grugs are the faction's only fabbers, so without a limit any number of them could be laying mines while defences and radar wait.
-- Penchant lays mines at bases that have no factory. Every Replicate base is a factory, so the test for an outpost is a base with no teleporter, and the count of structures does not leave factories out.
-
-Penchant's entry that builds the combat fabber has no Replicate copy.
-
 ### Platoons
 
 None. The Combat Grug is a `Bot` with no `Fabber` and no `Construction` type, which is what the base game's land platoons ask for, so its scout, raid, attack, and transfer platoons take Combat Grugs as they take a Dox. `test/ai.test.js` holds the base game's expressions and checks the Combat Grug against them.
@@ -91,7 +80,6 @@ The `Construction` type matters beyond the templates. A Combat Grug that carried
 Seen with an Absurd AI on The Ardennes, on labs builds 124751 and 124753.
 
 - The first factory is complete at 0:46 and the first Grug at 0:58. The AI holds about two Grugs for each factory and has about 20 factories at 15:00.
-- One Grug lays mines at a time: about 45 mines in 15 minutes.
 - Against an AI that builds a base, Combat Grugs leave from the second minute, a few at a time, as the base game's raid platoons do.
 - Against a commander that stands alone and builds nothing, the two builds differ, with no change in the mod between them:
   - On 124753, Combat Grugs leave as they are built, damage the commander from minute 4 or 5, and kill it at about 11:50 (two games). Five later games, polled every 2 minutes 20 seconds of game time, had it dead between 8:30 and 12:30 in four. In the fifth it died between 14:20 and 16:40, with 362 Combat Grugs alive at 14:20: the wait seen on 124751. Two of the five had no `ai_metal_extractor_names`: the one that waited, and one that did not.

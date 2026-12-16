@@ -23,7 +23,6 @@
     },
     "ReplicateTeleporter": {
       "spec_id": "/pa/units/addon/r_teleporter/r_teleporter.json"
-    },
-    "ReplicateLandMine": { "spec_id": "/pa/units/addon/r_mine/r_mine.json" }
+    }
   }
 }

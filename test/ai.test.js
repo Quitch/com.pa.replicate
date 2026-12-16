@@ -185,25 +185,6 @@ describe("Replicate AI files", () => {
     assert.ok(spec(FACTORY).feature_requirements.includes("metal_spot"));
   });
 
-  it("lays mines whatever the AI's personality", () => {
-    const mines = entries.filter(
-      ({ entry }) => entry.to_build === "ReplicateLandMine"
-    );
-    assert.equal(mines.length, 2);
-    for (const { entry } of mines) {
-      assert.ok(
-        !entry.build_conditions
-          .flat()
-          .some(
-            (condition) =>
-              condition.test_type === "HasPersonalityTag" &&
-              condition.string0 === "Minelayer"
-          ),
-        entry.name
-      );
-    }
-  });
-
   // The files are made from the labs build's AI. These three tests exist on labs
   // only: the public build does not know them.
   it("uses no test the public build lacks", () => {
