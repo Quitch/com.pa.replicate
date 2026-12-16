@@ -40,9 +40,6 @@ const UNIT_MAP = {
   },
   ReplicateUmbrella: { spec_id: "/pa/units/addon/r_umbrella/r_umbrella.json" },
   ReplicateRadar: { spec_id: "/pa/units/addon/r_radar/r_radar.json" },
-  ReplicateArtillery: {
-    spec_id: "/pa/units/addon/r_artillery/r_artillery.json",
-  },
   ReplicateTeleporter: {
     spec_id: "/pa/units/addon/r_teleporter/r_teleporter.json",
   },
@@ -65,7 +62,6 @@ const KEYS = {
   BasicAirDefense: "ReplicateAirDefense",
   Umbrella: "ReplicateUmbrella",
   BasicRadar: "ReplicateRadar",
-  LongRangeArtillery: "ReplicateArtillery",
   Teleporter: "ReplicateTeleporter",
 };
 
@@ -148,6 +144,22 @@ const factoryAssisters = (entry, sources) => {
   insertAfter(entry, "priority", added);
 };
 
+// The AI builds no Holkins, so a group that needs one in the base never passes.
+const dropArtilleryGroup = (entry) => {
+  const groups = entry.build_conditions.filter(
+    (group) =>
+      !group.some(
+        (condition) =>
+          condition.test_type === "UnitCountInBase" &&
+          condition.unit_type_string0 === "Structure & (Tactical | Artillery)"
+      )
+  );
+  if (groups.length !== entry.build_conditions.length - 1) {
+    throw new Error(entry.name + " has no single artillery group to drop");
+  }
+  entry.build_conditions = groups;
+};
+
 const ECONOMY = "fabber_builds/fabber_economy_builds.json";
 const DEFENSE = "fabber_builds/fabber_defense_builds.json";
 const INTEL = "fabber_builds/fabber_intel_builds.json";
@@ -191,37 +203,16 @@ const PLAN = {
   "fabber_builds/replicate/fabber_defense_builds.json": [
     [DEFENSE, "Basic Air Defense - Mex", "Air Defense - Factory"],
     [DEFENSE, "Basic Land Defense Single - Mex", "Land Defense - Factory"],
-    [DEFENSE, "Basic Air Defense", "Air Defense"],
+    [DEFENSE, "Basic Air Defense", "Air Defense", dropArtilleryGroup],
     [DEFENSE, "Basic Air Defense - Threat", "Air Defense - Threat"],
-    [DEFENSE, "Basic Land Defense Single", "Land Defense"],
+    [DEFENSE, "Basic Land Defense Single", "Land Defense", dropArtilleryGroup],
     [DEFENSE, "Basic Land Defense Single - Threat", "Land Defense - Threat"],
     [DEFENSE, "Umbrella", "Umbrella"],
     [DEFENSE, "Umbrella - Rush", "Umbrella - Rush"],
   ],
   "fabber_builds/replicate/fabber_intel_builds.json": [
     [INTEL, "Basic Radar", "Radar"],
-    [INTEL, "Basic Radar - Need for Ranged", "Radar - Need for Ranged"],
     [INTEL, "Basic Radar - Have none", "Radar - Have none"],
-  ],
-  "fabber_builds/replicate/fabber_offense_builds.json": [
-    [
-      "fabber_builds/fabber_offense_builds.json",
-      "Long Range Artillery",
-      "Long Range Artillery",
-      (entry) => {
-        // The base game asks for five factories or energy plants in the base. A
-        // Replicate base is its factories, one to a metal spot, so it asks for two.
-        swapTest(
-          entry,
-          (condition) =>
-            condition.test_type === "UnitCountInBase" &&
-            condition.unit_type_string0 ===
-              "Structure & (EnergyProduction | Factory)" &&
-            condition.compare0 === ">=",
-          (condition) => ({ ...condition, value0: 2 })
-        );
-      },
-    ],
   ],
   "fabber_builds/replicate/fabber_misc_builds.json": [
     [

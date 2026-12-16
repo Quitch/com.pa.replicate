@@ -275,30 +275,6 @@
           {
             "test_type": "HasPersonalityTag",
             "string0": "GalacticWar",
-            "boolean": false
-          },
-          { "test_type": "CanAffordBuildDemand" },
-          {
-            "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & Basic & AirDefense",
-            "compare0": "<",
-            "value0": 2
-          },
-          {
-            "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & (Tactical | Artillery)",
-            "compare0": ">=",
-            "value0": 1
-          },
-          {
-            "test_type": "CanFindPlaceToBuild",
-            "string0": "ReplicateAirDefense"
-          }
-        ],
-        [
-          {
-            "test_type": "HasPersonalityTag",
-            "string0": "GalacticWar",
             "boolean": true
           },
           { "test_type": "EnemyAirPresenceOnPlanet", "boolean": true },
@@ -419,35 +395,6 @@
             "unit_type_string0": "Structure & (EnergyProduction | Factory)",
             "compare0": ">=",
             "value0": 3
-          },
-          {
-            "test_type": "HaveSeenEnemyUnits",
-            "unit_type_string0": "Mobile & Land & Advanced",
-            "boolean": false
-          },
-          {
-            "test_type": "CanFindPlaceToBuild",
-            "string0": "ReplicateLandDefense"
-          }
-        ],
-        [
-          { "test_type": "CanAffordBuildDemand" },
-          {
-            "test_type": "HasPersonalityTag",
-            "string0": "Tutorial",
-            "boolean": false
-          },
-          {
-            "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & Basic & SurfaceDefense",
-            "compare0": "<",
-            "value0": 2
-          },
-          {
-            "test_type": "UnitCountInBase",
-            "unit_type_string0": "Structure & (Tactical | Artillery)",
-            "compare0": ">=",
-            "value0": 1
           },
           {
             "test_type": "HaveSeenEnemyUnits",
