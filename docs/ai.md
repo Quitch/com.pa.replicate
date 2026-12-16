@@ -18,7 +18,7 @@ The files are for the base game's AI (`/pa/ai`). The Queller AI reads its own fo
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Commander                     | `ReplicateCommander`                                                                                                              | A builder of factories, defences, radar, and teleporters                                                      |
 | Factory (`factory_1_ai`)      | `ReplicateFactory`                                                                                                                | The metal extractor and the only factory. It must stand on a metal spot                                       |
-| Grug (`r_grug`)               | `ReplicateGrug`                                                                                                                   | The fabber. It builds every structure the AI uses                                                             |
+| Grug (`r_grug`)               | `ReplicateFabberGrug`                                                                                                             | The fabber. It builds every structure the AI uses                                                             |
 | Combat Grug (`r_grug_combat`) | `ReplicateCombatGrug`                                                                                                             | The army. It is the Grug without `UNITTYPE_Fabber` and `UNITTYPE_Construction`, so the AI puts it in platoons |
 | Structures                    | `ReplicateLandDefense`, `ReplicateAirDefense`, `ReplicateUmbrella`, `ReplicateRadar`, `ReplicateArtillery`, `ReplicateTeleporter` | The same roles as the base game's units they are copies of                                                    |
 
@@ -42,23 +42,23 @@ The base-game entries are read from the game install: `pa_ex1/ai/` where a file 
 ### Changes made to every entry
 
 - The name gets the prefix `Replicate - `.
-- `builders` keeps the Commander and the bot fabbers, as `ReplicateCommander` and `ReplicateGrug`. Builders the faction has no unit for are dropped.
+- `builders` keeps the Commander and the bot fabbers, as `ReplicateCommander` and `ReplicateFabberGrug`. Builders the faction has no unit for are dropped.
 - `Structure & MetalProduction`, and the base game's two expressions for a factory, become `Structure & Factory & Custom5`. The Replicate factory carries neither `MetalProduction` nor `Construction`.
 
 ### Economy: `fabber_builds/replicate/commander_economy_builds.json`, `fabber_economy_builds.json`
 
-The factory takes the place of the metal extractor in the base game's extractor entries, with the same priorities, so the AI expands across metal spots as it does for the base game.
+The Commander and the Grugs each have one factory entry, and each builds a factory whenever a metal spot is free.
 
-Two things differ, because the factory is also the faction's only source of energy:
+- `Replicate - Factory - cdr` is the base game's `Basic Metal Extractor - cdr Desire` entry with one test: a metal spot is free. The base game's Commander stops claiming metal spots once a fabber exists on its planet, and its extractor entries share one count with the fabbers'. This entry has neither, so the Commander keeps building factories beside the Grugs. It is the entry that builds the first factory. The base game's other Commander extractor entries have no Replicate copy.
+- `Replicate - Factory` is the Grugs' only factory entry. It is the base game's `Basic Metal Extractor - Desire` entry with one test: a metal spot is free. Its `instance_count` is -1 and it shares no count, so every Grug builds a factory while a spot is free. Its priority, 501, is above every other Grug entry except four: `Teleport Fabber To Planet`, the two teleporter entries for another planet, and `Radar - Have none`. The base game's other extractor entries, its area builds among them, have no Replicate copy: a Grug cannot assist, so an area build gains nothing.
 
-- `Replicate - Factory - Desire` and `Replicate - Factory - cdr Desire` each have a twin, `Desire Energy`, one priority lower, with `DesireEnergy` in place of `DesireMetal`. An AI that is short of energy builds another factory.
-- `Replicate - Factory - cdr` is the base game's `Basic Bot Factory` entry for the Commander, placed as an extractor is and built when the AI can afford its drain and a metal spot is free. It is the entry that builds the first factory.
+Every factory entry, the Commander's and the Grugs', also takes assisters, which the base game's extractor entries do not. The numbers, `min_num_assisters` 2 and `max_num_assisters` 5, are read from the base game's `Basic Bot Factory` entry, as the Replicate factory is a basic factory; the base game's advanced factory entries take 3 to 5. Only the Commander can assist, through `Fabber Assist` (see "Defence, intel, artillery, teleporters").
 
 The base game's energy plant, storage, and advanced extractor entries have no Replicate copy.
 
 ### Factory: `factory_builds/replicate/factory_land_builds.json`
 
-- `Replicate - Grug` is the base game's `Advanced Bot Fabber` entry. The base game's test `NeedAdvancedBotFabber` counts advanced fabbers against advanced factories, so it is replaced by a count the faction can meet: fewer than two Grugs for each factory on the planet.
+- `Replicate - Fabber Grug` is the base game's `Advanced Bot Fabber` entry. It keeps the base game's tests that the AI can afford the build and the Grug's drain. The base game's `NeedAdvancedBotFabber` does not count the Replicate factory and never passes (two games on The Ardennes held 3 Grugs, the minimum, all game), so it is replaced by a count: fewer than two Grugs for each factory on the planet. A factory makes 9 metal a second and its build arm uses 6, so the 3 left pay for 1.5 Grug build arms; Grugs spend part of their time walking between sites, so two for each factory keeps their arms busy. In place of the base game's group that builds the first advanced fabber, it builds a Grug while the personality's minimum number of advanced fabbers is not met (`MetMinAdvancedFabberCount`), as the base game's `Basic Bot Fabber` entry does for basic fabbers. The Grug is an advanced unit (`UNITTYPE_Advanced`). It has no `BaseThreatened` test: a Grug fights as a Combat Grug does, so a threatened base still builds them. A Grug cannot assist: its build arm has no `assist_layers`.
 - `Replicate - Combat Grug` is the base game's `Advanced Assault Bot` entry, one priority below the Grug.
 
 The AI builds a factory of its own, `factory_1_ai`, which builds only what it is ordered to build. Replicate's factory, `factory_1`, carries a repeating Grug order (`initial_build_spec` with a `Continuous` stance). Under the AI that order ran beside the AI's, every factory alternated Grug and Combat Grug whatever these entries said, and the AI had 267 Grugs for 21 factories after 15 minutes.
@@ -67,7 +67,7 @@ The AI builds a factory of its own, `factory_1_ai`, which builds only what it is
 
 ### Defence, intel, artillery, teleporters
 
-`fabber_defense_builds.json`, `fabber_intel_builds.json`, `fabber_offense_builds.json`, and `fabber_misc_builds.json` hold the base game's entries for the single laser tower, the missile tower, the Umbrella, the radar, the Holkins, the teleporter, fabber assistance, and fabbers teleporting to another planet. Only the keys and expressions change.
+`fabber_defense_builds.json`, `fabber_intel_builds.json`, `fabber_offense_builds.json`, and `fabber_misc_builds.json` hold the base game's entries for the single laser tower, the missile tower, the Umbrella, the radar, the Holkins, the teleporter, fabber assistance, and fabbers teleporting to another planet. Only the keys and expressions change, with one exception: fabber assistance has the Commander as its only builder, because a Grug's build arm cannot assist.
 
 ### Platoons
 

@@ -4,7 +4,7 @@
     "ReplicateFactory": {
       "spec_id": "/pa/units/addon/factory_1_ai/factory_1_ai.json"
     },
-    "ReplicateGrug": { "spec_id": "/pa/units/addon/r_grug/r_grug.json" },
+    "ReplicateFabberGrug": { "spec_id": "/pa/units/addon/r_grug/r_grug.json" },
     "ReplicateCombatGrug": {
       "spec_id": "/pa/units/addon/r_grug_combat/r_grug_combat.json"
     },

@@ -24,7 +24,7 @@ const UNIT_MAP = {
   ReplicateFactory: {
     spec_id: "/pa/units/addon/factory_1_ai/factory_1_ai.json",
   },
-  ReplicateGrug: { spec_id: "/pa/units/addon/r_grug/r_grug.json" },
+  ReplicateFabberGrug: { spec_id: "/pa/units/addon/r_grug/r_grug.json" },
   ReplicateCombatGrug: {
     spec_id: "/pa/units/addon/r_grug_combat/r_grug_combat.json",
   },
@@ -48,11 +48,11 @@ const UNIT_MAP = {
 // faction has no unit of that kind.
 const KEYS = {
   Commander: "ReplicateCommander",
-  AnyBasicFabber: "ReplicateGrug",
-  AnyAdvancedFabber: "ReplicateGrug",
-  BasicBotFabber: "ReplicateGrug",
-  AdvancedBotFabber: "ReplicateGrug",
-  BasicBotCombatFabber: "ReplicateGrug",
+  AnyBasicFabber: "ReplicateFabberGrug",
+  AnyAdvancedFabber: "ReplicateFabberGrug",
+  BasicBotFabber: "ReplicateFabberGrug",
+  AdvancedBotFabber: "ReplicateFabberGrug",
+  BasicBotCombatFabber: "ReplicateFabberGrug",
   AdvancedBotFactory: "ReplicateFactory",
   BasicBotFactory: "ReplicateFactory",
   BasicMetalExtractor: "ReplicateFactory",
@@ -82,17 +82,51 @@ const test = (testType, fields) => ({ test_type: testType, ...fields });
 const isTest = (testType, string0) => (condition) =>
   condition.test_type === testType &&
   (string0 === undefined || condition.string0 === string0);
+const dropTests = (entry, match) => {
+  entry.build_conditions = entry.build_conditions.map((group) =>
+    group.filter((condition) => !match(condition))
+  );
+};
 const swapTest = (entry, match, replacement) => {
   entry.build_conditions = entry.build_conditions.map((group) =>
     group.map((condition) => (match(condition) ? replacement : condition))
   );
 };
-const firstGroupOnly = (entry) => {
-  entry.build_conditions = entry.build_conditions.slice(0, 1);
+
+// Adds keys after the named key, where the base game's entries hold them.
+const insertAfter = (entry, key, added) => {
+  const keys = Object.entries(entry);
+  for (const [name] of keys) {
+    delete entry[name];
+  }
+  for (const [name, value] of keys) {
+    entry[name] = value;
+    if (name === key) {
+      Object.assign(entry, added);
+    }
+  }
 };
-const desireEnergy = (entry) => {
-  swapTest(entry, isTest("DesireMetal"), test("DesireEnergy"));
-  entry.priority -= 1;
+// A factory takes as many assisters as the base game's Basic Bot Factory entry, whose
+// builders include the Commander and the fabbers. The base game's extractor entries
+// take none.
+const factoryAssisters = (entry, sources) => {
+  const factory = sources.entry(
+    "fabber_builds/fabber_land_builds.json",
+    "Basic Bot Factory"
+  );
+  const added = {
+    min_num_assisters: factory.min_num_assisters,
+    max_num_assisters: factory.max_num_assisters,
+  };
+  for (const [name, value] of Object.entries(added)) {
+    if (!Number.isInteger(value)) {
+      throw new TypeError("Basic Bot Factory has no " + name);
+    }
+  }
+  if (!("priority" in entry)) {
+    throw new Error(entry.name + " has no priority to put the assisters after");
+  }
+  insertAfter(entry, "priority", added);
 };
 
 const ECONOMY = "fabber_builds/fabber_economy_builds.json";
@@ -107,74 +141,33 @@ const PLAN = {
     [
       "fabber_builds/commander_economy_builds.json",
       "Basic Metal Extractor - cdr Desire",
-      "Factory - cdr Desire",
-      firstGroupOnly,
-    ],
-    [
-      "fabber_builds/commander_economy_builds.json",
-      "Basic Metal Extractor - cdr Desire",
-      "Factory - cdr Desire Energy",
-      (entry) => {
-        firstGroupOnly(entry);
-        desireEnergy(entry);
-      },
-    ],
-    [
-      "fabber_builds/fabber_land_builds.json",
-      "Basic Bot Factory",
       "Factory - cdr",
       (entry, sources) => {
-        const extractor = sources.entry(
-          "fabber_builds/commander_economy_builds.json",
-          "Basic Metal Extractor - cdr Desire"
-        );
+        // As for the Grugs: the Commander builds a factory whenever a metal spot is
+        // free, beside the Grugs and with no count shared with theirs.
         entry.build_conditions = [
-          [
-            test("CanAffordPotentialDrain", { string0: "BasicBotFactory" }),
-            test("CanFindMetalSpotToBuildBasic", { boolean: true }),
-          ],
+          [test("CanFindMetalSpotToBuildBasic", { boolean: true })],
         ];
-        entry.builders = ["Commander"];
-        entry.base_sort = extractor.base_sort;
-        entry.placement_rules = extractor.placement_rules;
-        delete entry.min_num_assisters;
-        delete entry.max_num_assisters;
+        delete entry.shared_instance_count;
+        factoryAssisters(entry, sources);
       },
     ],
   ],
   "fabber_builds/replicate/fabber_economy_builds.json": [
     [
       ECONOMY,
-      "Basic Metal Extractor - Desire - Area",
-      "Factory - Desire - Area",
-    ],
-    [
-      ECONOMY,
-      "Basic Metal Extractor - Expand - Area 1",
-      "Factory - Expand - Area 1",
-    ],
-    [
-      ECONOMY,
-      "Basic Metal Extractor - Expand - Area Alone",
-      "Factory - Expand - Area Alone",
-    ],
-    [
-      ECONOMY,
-      "Basic Metal Extractor - Expand Low Pri - Area",
-      "Factory - Expand Low Pri - Area",
-    ],
-    [ECONOMY, "Basic Metal Extractor - Desire", "Factory - Desire"],
-    [
-      ECONOMY,
       "Basic Metal Extractor - Desire",
-      "Factory - Desire Energy",
-      desireEnergy,
-    ],
-    [ECONOMY, "Basic Metal Extractor - Expand 1", "Factory - Expand 1"],
-    [
-      ECONOMY,
-      "Basic Metal Extractor - Expand Low Pri",
-      "Factory - Expand Low Pri",
+      "Factory",
+      (entry, sources) => {
+        // A Grug builds a factory whenever a metal spot is free, as many at once as
+        // there are Grugs to build them. Grugs cannot assist, so there is no area build.
+        entry.build_conditions = [
+          [test("CanFindMetalSpotToBuildBasic", { boolean: true })],
+        ];
+        entry.instance_count = -1;
+        delete entry.shared_instance_count;
+        factoryAssisters(entry, sources);
+      },
     ],
   ],
   "fabber_builds/replicate/fabber_defense_builds.json": [
@@ -200,7 +193,15 @@ const PLAN = {
     ],
   ],
   "fabber_builds/replicate/fabber_misc_builds.json": [
-    [MISC, "Fabber Assist", "Fabber Assist"],
+    [
+      MISC,
+      "Fabber Assist",
+      "Fabber Assist",
+      (entry) => {
+        // A Grug's build arm cannot assist, so only the Commander takes the task.
+        entry.builders = ["Commander"];
+      },
+    ],
     [MISC, "Teleporter - Need Land", "Teleporter - Need Land"],
     [
       MISC,
@@ -215,8 +216,21 @@ const PLAN = {
     [
       LAND,
       "Advanced Bot Fabber",
-      "Grug",
+      "Fabber Grug",
       (entry) => {
+        // A Grug fights as a Combat Grug does, so a threatened base still builds them.
+        dropTests(entry, isTest("BaseThreatened"));
+        // The base game builds its first advanced fabber in a group of its own; the
+        // personality's minimum of advanced fabbers takes its place, as the minimum of
+        // basic fabbers does in the base game's Basic Bot Fabber entry.
+        entry.build_conditions = entry.build_conditions.filter(
+          (group) => !group.some(isTest("UnitCountOnPlanet"))
+        );
+        entry.build_conditions.push([
+          test("MetMinAdvancedFabberCount", { boolean: false }),
+        ]);
+        // NeedAdvancedBotFabber does not count the Replicate factory, so it never
+        // passes. Two Grugs for each factory on the planet take its place.
         swapTest(
           entry,
           isTest("NeedAdvancedBotFabber"),
