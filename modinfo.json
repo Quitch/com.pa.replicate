@@ -7,7 +7,7 @@
   "forum": "https://github.com/Quitch/com.pa.replicate/discussions",
   "github": "https://github.com/Quitch/com.pa.replicate",
   "priority": 100,
-  "icon": "https://raw.githubusercontent.com/BotWhan/Replicate-Faction/main/icon.png",
+  "icon": "https://raw.githubusercontent.com/Quitch/com.pa.replicate/develop/images/icon.png",
   "titansOnly": true,
   "category": [
     "ai",
