@@ -3,7 +3,7 @@
   "unit_name": "factory",
   "si_name": "factory_1",
   "display_name": "!LOC:factory",
-  "description": "!LOC:Builds Grug. Only the AI builds it.",
+  "description": "!LOC:Builds Grug",
   "max_health": 1550,
   "build_metal_cost": 325,
   "atrophy_rate": 2.5,

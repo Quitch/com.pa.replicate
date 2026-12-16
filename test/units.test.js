@@ -130,6 +130,7 @@ describe("AI factory", () => {
 
   // Replicate's factory repeats a Grug order from the moment it is complete. Under the
   // AI that order ran beside the AI's own, so the AI builds a factory without it.
+  // Players cannot tell it from Replicate's factory: it keeps its name and description.
   it("is Replicate's factory without the repeating Grug order, with a capture effect", () => {
     assert.ok(!inRepo(FACTORY));
     assert.equal(factory.factory.initial_build_spec, GRUG);
@@ -138,10 +139,8 @@ describe("AI factory", () => {
     const expected = structuredClone(factory);
     delete expected.factory.initial_build_spec;
     delete expected.factory.default_build_stance;
-    expected.description = aiFactory.description;
     expected.events.captured = aiFactory.events.captured;
     assert.deepEqual(aiFactory, expected);
-    assert.notEqual(aiFactory.description, factory.description);
   });
 
   // si_name defaults to the unit file's name, which has no strategic icon.
