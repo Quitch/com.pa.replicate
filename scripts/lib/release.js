@@ -92,6 +92,10 @@ function setModinfoString(text, key, value) {
 
 // develop's identifier and display name carry these; main's are the same without them.
 const DEV_SUFFIXES = { identifier: "-dev", display_name: " DEV" };
+// The mod icon is served from the repository, so each branch points at its own copy.
+const ICON_BASE = "https://raw.githubusercontent.com/Quitch/com.pa.replicate/";
+const DEVELOP_ICON_BASE = ICON_BASE + "develop/";
+const MAIN_ICON_BASE = ICON_BASE + "main/";
 const MAIN_PRETTIER_IGNORE =
   "\n# main only, added by scripts/release-main.js: pa/**/*.json is minified there.\npa/**/*.json\n";
 
@@ -119,9 +123,9 @@ function minifyJson(text, label) {
   return minified;
 }
 
-// main's identifier and display name are develop's without the dev suffixes. They are
-// not read from main, which held the original faction's identity before this mod's
-// first release.
+// main's identifier and display name are develop's without the dev suffixes, and its
+// icon is the copy on main. They are not read from main, which held the original
+// faction's identity before this mod's first release.
 function releaseModinfo(developText) {
   const develop = JSON.parse(developText);
   let out = developText;
@@ -139,7 +143,20 @@ function releaseModinfo(developText) {
     }
     out = setModinfoString(out, key, value.slice(0, -suffix.length));
   }
-  return out;
+  const icon = develop.icon;
+  if (typeof icon !== "string" || !icon.startsWith(DEVELOP_ICON_BASE)) {
+    throw new Error(
+      "develop's modinfo.json icon is " +
+        JSON.stringify(icon) +
+        "; it should start with " +
+        JSON.stringify(DEVELOP_ICON_BASE)
+    );
+  }
+  return setModinfoString(
+    out,
+    "icon",
+    MAIN_ICON_BASE + icon.slice(DEVELOP_ICON_BASE.length)
+  );
 }
 
 function releasePrettierIgnore(developText) {

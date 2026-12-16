@@ -1,9 +1,10 @@
 "use strict";
 // npm run release:main [-- --drop-main-commits=<sha>[,<sha>]]
 // Builds the next main commit from develop's committed tree (every pa/**/*.json
-// minified, the release identifier and display name in modinfo.json, and pa/**/*.json in
-// .prettierignore), checks it, and moves the local main branch to it. Pushes nothing,
-// and never reads or writes the working tree, which is the live -dev mod folder.
+// minified, the release identifier, display name, and icon in modinfo.json, and
+// pa/**/*.json in .prettierignore), checks it, and moves the local main branch to it.
+// Pushes nothing, and never reads or writes the working tree, which is the live -dev
+// mod folder.
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -318,7 +319,7 @@ function main() {
       state.tag +
       "\n\nBuilt by scripts/release-main.js from develop at " +
       short(state.develop) +
-      ": pa/**/*.json\nminified, with the release identifier and display name.\n";
+      ": pa/**/*.json\nminified, with the release identifier, display name, and icon.\n";
     const commit = git(
       [
         "commit-tree",
