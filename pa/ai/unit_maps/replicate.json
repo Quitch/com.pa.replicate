@@ -18,9 +18,6 @@
       "spec_id": "/pa/units/addon/r_umbrella/r_umbrella.json"
     },
     "ReplicateRadar": { "spec_id": "/pa/units/addon/r_radar/r_radar.json" },
-    "ReplicateArtillery": {
-      "spec_id": "/pa/units/addon/r_artillery/r_artillery.json"
-    },
     "ReplicateTeleporter": {
       "spec_id": "/pa/units/addon/r_teleporter/r_teleporter.json"
     }
