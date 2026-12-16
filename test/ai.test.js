@@ -185,22 +185,6 @@ describe("Replicate AI files", () => {
     assert.ok(spec(FACTORY).feature_requirements.includes("metal_spot"));
   });
 
-  // The files are made from the labs build's AI. These three tests exist on labs
-  // only: the public build does not know them.
-  it("uses no test the public build lacks", () => {
-    const labsOnly = [
-      "AllEnergySpotsFull",
-      "BaseHasEmptyEnergySpot",
-      "CanFindEnergySpotToBuild",
-    ];
-    assert.deepEqual(
-      conditions.filter(({ condition }) =>
-        labsOnly.includes(condition.test_type)
-      ),
-      []
-    );
-  });
-
   // Needs the game install at the build the files were made from, so it is skipped
   // in CI and whenever Steam has moved the install to another build.
   it("matches what scripts/derive-ai.js writes", (t) => {

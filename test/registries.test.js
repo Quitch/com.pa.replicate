@@ -9,10 +9,6 @@ const { inRepo, resolved } = require("../scripts/lib/specs.js");
 
 const MEDIA = process.env.PA_MEDIA || DEFAULT_MEDIA;
 const UNIT_LIST = "/pa/units/unit_list.json";
-// Units the labs build has and the public build does not. The list names them: without
-// its line nobody can build the unit on the labs build, and a line for a unit the game
-// does not have only puts an error in the log.
-const LABS_ONLY = ["/pa/units/land/geothermal/geothermal.json"];
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const ours = () => readJson(path.join(REPO, UNIT_LIST.slice(1))).units;
@@ -74,10 +70,7 @@ describe("unit list", () => {
     );
     assert.deepEqual(
       ours().filter(
-        (specPath) =>
-          !isReplicate(specPath) &&
-          !stock.includes(specPath) &&
-          !LABS_ONLY.includes(specPath)
+        (specPath) => !isReplicate(specPath) && !stock.includes(specPath)
       ),
       [],
       "the list names units the game does not have"

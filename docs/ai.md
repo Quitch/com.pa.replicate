@@ -24,7 +24,7 @@ The files are for the base game's AI (`/pa/ai`). The Queller AI reads its own fo
 
 The Wall (`r_wall`) has no key: the base game's own wall entry has priority 0 and is never used. The Land Mine (`r_mine`) has no key either: Replicate gives players no build bar slot for it, so the AI does not build it.
 
-A commander's unit file can name the unit-map keys of its faction's basic and advanced metal extractors in `ai_metal_extractor_names`. When the server reads them, its log has a `Found faction replacement 'BasicMetalExtractor' => ...` line. What the engine does with them is not known. Replicate's commander has none, and this mod does not add them: that takes a copy of Replicate's commander, which goes stale when Replicate changes it and must win over Commander-Merger's copy. The AI claims metal spots without them. On labs 124753, an Absurd AI against an idle commander on The Ardennes built its factories as fast without them as with them: 15 at 9:40 in two games without them, and in one with them. For the attack, see "What a game looks like".
+A commander's unit file can name the unit-map keys of its faction's basic and advanced metal extractors in `ai_metal_extractor_names`. When the server reads them, its log has a `Found faction replacement 'BasicMetalExtractor' => ...` line. What the engine does with them is not known. Replicate's commander has none, and this mod does not add them: that takes a copy of Replicate's commander, which goes stale when Replicate changes it and must win over Commander-Merger's copy. The AI claims metal spots without them. On build 124753, an Absurd AI against an idle commander on The Ardennes built its factories as fast without them as with them: 15 at 9:40 in two games without them, and in one with them. For the attack, see "What a game looks like".
 
 ## The units this mod adds
 
@@ -37,7 +37,7 @@ Players do not build either: the mod gives neither a build bar slot.
 
 `scripts/derive-ai.js` writes every file under `pa/ai/`. Each Replicate entry is one base-game entry, with its unit-map keys and unit-type expressions changed to the faction's and the further edits listed here. The script's `PLAN` table is the full list; this section explains the edits.
 
-The base-game entries are read from the game install: `pa_ex1/ai/` where a file exists there, `pa/ai/` otherwise. The files in this repository were made from build 124753, a labs build; build 124751 gave the same files. They use no build condition that the public build (124731) lacks.
+The base-game entries are read from the game install: `pa_ex1/ai/` where a file exists there, `pa/ai/` otherwise. The files in this repository were made from build 124753.
 
 ### Changes made to every entry
 
@@ -77,7 +77,7 @@ The `Construction` type matters beyond the templates. A Combat Grug that carried
 
 ## What a game looks like
 
-Seen with an Absurd AI on The Ardennes, on labs builds 124751 and 124753.
+Seen with an Absurd AI on The Ardennes, on builds 124751 and 124753.
 
 - The first factory is complete at 0:46 and the first Grug at 0:58. The AI holds about two Grugs for each factory and has about 20 factories at 15:00.
 - Against an AI that builds a base, Combat Grugs leave from the second minute, a few at a time, as the base game's raid platoons do.
