@@ -1,0 +1,22 @@
+{
+  "name": "replicate-ai",
+  "private": true,
+  "scripts": {
+    "lint:js": "eslint .",
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test": "node --test",
+    "verify": "npm run lint:js && npm run format:check && npm test",
+    "release:main": "node scripts/release-main.js",
+    "derive:ai": "node scripts/derive-ai.js"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-es-x": "^10.1.0",
+    "eslint-plugin-lodash": "^8.1.0",
+    "globals": "^17.8.0",
+    "prettier": "^3.9.6"
+  }
+}

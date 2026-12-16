@@ -1,0 +1,7 @@
+node_modules
+package-lock.json
+# Replicate's files exactly as it publishes them.
+test/fixtures/
+
+# main only, added by scripts/release-main.js: pa/**/*.json is minified there.
+pa/**/*.json
