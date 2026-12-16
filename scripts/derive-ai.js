@@ -4,7 +4,9 @@
 // install. Each Replicate entry is one source entry with the edits in PLAN below, so a
 // re-run after a game patch shows what the patch changed. --check writes nothing and
 // fails if a file on disk differs from what would be written. docs/ai.md explains each
-// edit.
+// edit. The unit types of the units the entries build are read from this repository's
+// units and from Replicate's copy in test/fixtures/, so refresh that copy when
+// Replicate changes them.
 const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("./lib/commands.js");
