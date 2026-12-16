@@ -45,7 +45,7 @@ The base-game entries are read from the game install: `pa_ex1/ai/` where a file 
 - `builders` keeps the Commander and the bot fabbers, as `ReplicateCommander` and `ReplicateFabberGrug`. Builders the faction has no unit for are dropped.
 - `Structure & MetalProduction`, and the base game's two expressions for a factory, become `Structure & Factory & Custom5`. The Replicate factory carries neither `MetalProduction` nor `Construction`.
 - Every entry under `fabber_builds/` has an `instance_count` of -1, whatever it builds: any number of Grugs, and the Commander, may run one entry's task at once. The teleporter entries and `Teleport Fabber To Planet` keep the base game's 1.
-- A `UnitCount`, `UnitCountOnPlanet`, or `AlliedUnitCountOnPlanet` test that counts the unit its own entry builds has `boolean` true, so it counts units still being built too, and a second builder does not start one while the first is unfinished. A count of any other unit counts finished units only: a Grug must not set off for a teleporter that is not finished. `UnitCountInBase` and `UnitRatioOnPlanet` count unfinished units without the flag.
+- A `UnitCount`, `UnitCountOnPlanet`, or `AlliedUnitCountOnPlanet` test that counts the unit its own entry builds has `boolean` true, so it counts units still being built too, and a second builder does not start one while the first is unfinished. A count of any other unit counts finished units only: a Grug must not set off for a teleporter that is not finished. `UnitCountInBase` and `UnitRatioOnPlanet` count unfinished units without the flag. The script reads each unit's types from this repository's units and from Replicate's copy in `test/fixtures/`, so refresh that copy when Replicate changes them.
 
 ### Economy: `fabber_builds/replicate/commander_economy_builds.json`, `fabber_economy_builds.json`
 
@@ -81,11 +81,11 @@ The `Construction` type matters beyond the templates. A Combat Grug that carried
 
 Seen with an Absurd AI on build 124753, with the files in this repository, at 5x speed.
 
-- Against a commander that stands alone and builds nothing (The Ardennes): 13 factories at 5:00 and 34 at 10:05, with about 1.6 Grugs for each factory. Combat Grugs killed the commander at about 10:30. On Duelist, it died by 10:00 with 36 factories.
+- Against a commander that stands alone and builds nothing (The Ardennes): 13 factories at 5:00 and 34 at 10:05, with about 1.6 Grugs for each factory. Combat Grugs killed the commander at about 10:30. On Duelist, it died at about 10:04 with 36 factories.
 - Against the base game's Absurd AI on The Ardennes: 30 factories, 20 laser towers, 23 missile towers, and 4 Umbrellas at 12:00. At 16:00 it had 34 factories, 165 Combat Grugs, and 22 Umbrellas, and both AIs were alive at 18:00. On Duelist both were alive at 18:00 too. In two games on earlier versions of these files, the base game's AI won at about 15:00 and 16:00.
 - The AI builds no teleporter: each teleporter entry needs the AI on two planets, and Replicate has no unit that reaches another.
 
-Before the factory entries were rewritten, the AI had about 20 factories at 15:00. Against a commander that stands alone, some games on 124753 left hundreds of Combat Grugs in the field for minutes with the commander alive: they passed it without seeing it. On 124751 Combat Grugs waited in the base until about 270 existed, at 12 to 13 minutes. A debug build that reported `CanAttackWithPoolUnitsLand` removed that wait, so do not judge attack timing from a game that has one.
+Before the factory entries were rewritten, the AI had about 20 factories at 15:00. Against a commander that stands alone, some games on 124753 left hundreds of Combat Grugs in the field for minutes with the commander alive. In one such game, polled every few seconds, no Combat Grug came closer than 130 to the commander, which a Combat Grug sees at 80, and the commander was never damaged. On 124751 Combat Grugs waited in the base until about 270 existed, at 12 to 13 minutes. A debug build that reported `CanAttackWithPoolUnitsLand` removed that wait, so do not judge attack timing from a game that has one.
 
 ## Remaking the files
 
