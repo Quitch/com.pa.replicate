@@ -3,7 +3,7 @@
     {
       "name": "Replicate - Factory - cdr",
       "to_build": "ReplicateFactory",
-      "instance_count": 1,
+      "instance_count": -1,
       "priority": 501,
       "min_num_assisters": 2,
       "max_num_assisters": 5,

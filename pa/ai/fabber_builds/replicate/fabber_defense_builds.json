@@ -3,7 +3,7 @@
     {
       "name": "Replicate - Air Defense - Factory",
       "to_build": "ReplicateAirDefense",
-      "instance_count": 1,
+      "instance_count": -1,
       "shared_instance_count": "BasicAirDefense",
       "priority": 261,
       "base_sort": "FromPerimeter",
@@ -150,7 +150,7 @@
     {
       "name": "Replicate - Land Defense - Factory",
       "to_build": "ReplicateLandDefense",
-      "instance_count": 1,
+      "instance_count": -1,
       "shared_instance_count": "BasicLandDefense",
       "priority": 261,
       "base_sort": "FromPerimeter",
@@ -241,7 +241,7 @@
     {
       "name": "Replicate - Air Defense",
       "to_build": "ReplicateAirDefense",
-      "instance_count": 1,
+      "instance_count": -1,
       "shared_instance_count": "BasicAirDefense",
       "priority": 85,
       "base_sort": "FromPerimeter",
@@ -333,7 +333,7 @@
     {
       "name": "Replicate - Air Defense - Threat",
       "to_build": "ReplicateAirDefense",
-      "instance_count": 1,
+      "instance_count": -1,
       "shared_instance_count": "BasicAirDefense",
       "priority": 262,
       "base_sort": "FromPerimeter",
@@ -395,7 +395,7 @@
     {
       "name": "Replicate - Land Defense",
       "to_build": "ReplicateLandDefense",
-      "instance_count": 1,
+      "instance_count": -1,
       "shared_instance_count": "BasicLandDefense",
       "priority": 85,
       "base_sort": "FromPerimeter",
@@ -484,7 +484,7 @@
     {
       "name": "Replicate - Land Defense - Threat",
       "to_build": "ReplicateLandDefense",
-      "instance_count": 1,
+      "instance_count": -1,
       "shared_instance_count": "BasicLandDefense",
       "priority": 262,
       "base_sort": "FromPerimeter",
@@ -551,7 +551,7 @@
     {
       "name": "Replicate - Umbrella",
       "to_build": "ReplicateUmbrella",
-      "instance_count": 1,
+      "instance_count": -1,
       "priority": 378,
       "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [
@@ -639,7 +639,7 @@
     {
       "name": "Replicate - Umbrella - Rush",
       "to_build": "ReplicateUmbrella",
-      "instance_count": 1,
+      "instance_count": -1,
       "priority": 386,
       "builders": ["ReplicateCommander", "ReplicateFabberGrug"],
       "build_conditions": [

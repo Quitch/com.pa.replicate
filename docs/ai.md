@@ -44,6 +44,7 @@ The base-game entries are read from the game install: `pa_ex1/ai/` where a file 
 - The name gets the prefix `Replicate - `.
 - `builders` keeps the Commander and the bot fabbers, as `ReplicateCommander` and `ReplicateFabberGrug`. Builders the faction has no unit for are dropped.
 - `Structure & MetalProduction`, and the base game's two expressions for a factory, become `Structure & Factory & Custom5`. The Replicate factory carries neither `MetalProduction` nor `Construction`.
+- Every entry under `fabber_builds/` has an `instance_count` of -1, whatever it builds: any number of Grugs, and the Commander, may run one entry's task at once. The teleporter entries and `Teleport Fabber To Planet` keep the base game's 1.
 
 ### Economy: `fabber_builds/replicate/commander_economy_builds.json`, `fabber_economy_builds.json`
 
