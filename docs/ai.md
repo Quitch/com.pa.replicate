@@ -67,7 +67,7 @@ The AI builds a factory of its own, `factory_1_ai`, which builds only what it is
 
 ### Defence, intel, artillery, teleporters
 
-`fabber_defense_builds.json`, `fabber_intel_builds.json`, `fabber_offense_builds.json`, and `fabber_misc_builds.json` hold the base game's entries for the single laser tower, the missile tower, the Umbrella, the radar, the Holkins, the teleporter, fabber assistance, and fabbers teleporting to another planet. Only the keys and expressions change, with one exception: fabber assistance has the Commander as its only builder, because a Grug's build arm cannot assist.
+`fabber_defense_builds.json`, `fabber_intel_builds.json`, `fabber_offense_builds.json`, and `fabber_misc_builds.json` hold the base game's entries for the single laser tower, the missile tower, the Umbrella, the radar, the Holkins, the teleporter, fabber assistance, and fabbers teleporting to another planet. Only the keys and expressions change, with two exceptions. Fabber assistance has the Commander as its only builder: a Grug's build arm cannot assist. The Holkins needs two factories in the base, where the base game needs five factories or energy plants: a Replicate base is its factories, one to a metal spot, so five are rare.
 
 ### Platoons
 

@@ -87,10 +87,25 @@ const dropTests = (entry, match) => {
     group.filter((condition) => !match(condition))
   );
 };
+// Fails unless exactly one condition matches, so a game patch that renames or adds the
+// test is caught. The
+// replacement is a condition, or a function of the condition it replaces.
 const swapTest = (entry, match, replacement) => {
+  let swapped = 0;
   entry.build_conditions = entry.build_conditions.map((group) =>
-    group.map((condition) => (match(condition) ? replacement : condition))
+    group.map((condition) => {
+      if (!match(condition)) {
+        return condition;
+      }
+      swapped += 1;
+      return typeof replacement === "function"
+        ? replacement(condition)
+        : replacement;
+    })
   );
+  if (swapped !== 1) {
+    throw new Error(entry.name + " has " + swapped + " tests to swap, not 1");
+  }
 };
 
 // Adds keys after the named key, where the base game's entries hold them.
@@ -190,6 +205,19 @@ const PLAN = {
       "fabber_builds/fabber_offense_builds.json",
       "Long Range Artillery",
       "Long Range Artillery",
+      (entry) => {
+        // The base game asks for five factories or energy plants in the base. A
+        // Replicate base is its factories, one to a metal spot, so it asks for two.
+        swapTest(
+          entry,
+          (condition) =>
+            condition.test_type === "UnitCountInBase" &&
+            condition.unit_type_string0 ===
+              "Structure & (EnergyProduction | Factory)" &&
+            condition.compare0 === ">=",
+          (condition) => ({ ...condition, value0: 2 })
+        );
+      },
     ],
   ],
   "fabber_builds/replicate/fabber_misc_builds.json": [
