@@ -8,6 +8,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { REPO } = require("./lib/commands.js");
+const { resolved } = require("./lib/specs.js");
+const { matches } = require("./lib/unit-types.js");
 
 const DEFAULT_MEDIA =
   "C:/Program Files (x86)/Steam/steamapps/common/Planetary Annihilation Titans/media";
@@ -383,6 +385,32 @@ function derive(sources, [file, sourceName, suffix, edit]) {
   return entry;
 }
 
+// Count tests that take a boolean count units still being built when it is true. An
+// entry's count of the unit it builds includes them, so two builders do not both start
+// one while the first is unfinished. A count of other units, such as a teleporter that
+// must exist to be used, still counts finished units only.
+const BOOLEAN_COUNTS = {
+  UnitCount: true,
+  UnitCountOnPlanet: true,
+  AlliedUnitCountOnPlanet: true,
+};
+
+function countUnfinished(entry) {
+  const unit = UNIT_MAP[entry.to_build];
+  if (!unit || !unit.spec_id) {
+    return;
+  }
+  const types = resolved(unit.spec_id, "unit_types");
+  for (const condition of (entry.build_conditions || []).flat()) {
+    if (
+      BOOLEAN_COUNTS[condition.test_type] &&
+      matches(condition.unit_type_string0, types)
+    ) {
+      condition.boolean = true;
+    }
+  }
+}
+
 function deriveAll(media) {
   const sources = loadSources(media);
   const files = {
@@ -402,6 +430,9 @@ function deriveAll(media) {
           entry.instance_count = -1;
         }
       }
+    }
+    for (const entry of buildList) {
+      countUnfinished(entry);
     }
     files[file] = { build_list: buildList };
   }
