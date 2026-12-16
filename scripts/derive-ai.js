@@ -135,7 +135,7 @@ const factoryAssisters = (entry, sources) => {
   };
   for (const [name, value] of Object.entries(added)) {
     if (!Number.isInteger(value)) {
-      throw new Error("Basic Bot Factory has no " + name);
+      throw new TypeError("Basic Bot Factory has no " + name);
     }
   }
   if (!("priority" in entry)) {
