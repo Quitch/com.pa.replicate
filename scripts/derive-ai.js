@@ -180,7 +180,6 @@ const PLAN = {
         entry.build_conditions = [
           [test("CanFindMetalSpotToBuildBasic", { boolean: true })],
         ];
-        entry.instance_count = -1;
         delete entry.shared_instance_count;
         factoryAssisters(entry, sources);
       },
