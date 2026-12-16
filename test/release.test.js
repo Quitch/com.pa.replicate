@@ -36,7 +36,7 @@ const CHANGELOG =
   "# CHANGELOG\n\n## v1.1.0 - 2026-12-20\n\n- One\n- Two\n\n## v1.0.0 - 2026-12-14\n\n- Old\n";
 
 const DEVELOP_MODINFO =
-  '{\n  "identifier": "com.pa.quitch.replicate-ai-dev",\n  "display_name": "Replicate AI DEV",\n  "version": "1.1.0",\n  "priority": 100\n}\n';
+  '{\n  "identifier": "com.pa.quitch.replicate-ai-dev",\n  "display_name": "Replicate AI DEV",\n  "icon": "https://raw.githubusercontent.com/Quitch/com.pa.replicate/develop/images/icon.png",\n  "version": "1.1.0",\n  "priority": 100\n}\n';
 
 describe("releaseHeading", () => {
   it("reads the first heading's version and date", () => {
@@ -187,14 +187,13 @@ describe("isMinifiedOnMain", () => {
 });
 
 describe("releaseModinfo", () => {
-  it("drops the dev suffixes from the identifier and display name, and changes nothing else", () => {
+  it("drops the dev suffixes from the identifier and display name, points the icon at main, and changes nothing else", () => {
     const out = releaseModinfo(DEVELOP_MODINFO);
     assert.equal(
       out,
-      DEVELOP_MODINFO.replace("replicate-ai-dev", "replicate-ai").replace(
-        "Replicate AI DEV",
-        "Replicate AI"
-      )
+      DEVELOP_MODINFO.replace("replicate-ai-dev", "replicate-ai")
+        .replace("Replicate AI DEV", "Replicate AI")
+        .replace("/develop/images/", "/main/images/")
     );
   });
 
@@ -209,7 +208,7 @@ describe("releaseModinfo", () => {
         .split("\n")
         .filter((line, i) => line !== beforeLines[i]);
       assert.equal(out.split("\n").length, beforeLines.length);
-      assert.equal(changed.length, 2);
+      assert.equal(changed.length, 3);
     }
   );
 
@@ -224,6 +223,20 @@ describe("releaseModinfo", () => {
     assert.throws(
       () => releaseModinfo(DEVELOP_MODINFO.replace("AI DEV", "AI")),
       /display_name is "Replicate AI"; it should end with " DEV"/
+    );
+  });
+
+  it("refuses an icon that is not develop's copy", () => {
+    assert.throws(
+      () =>
+        releaseModinfo(
+          DEVELOP_MODINFO.replace("/develop/images/", "/main/images/")
+        ),
+      /icon is ".*\/main\/images\/icon\.png"; it should start with ".*\/com\.pa\.replicate\/develop\/"/
+    );
+    assert.throws(
+      () => releaseModinfo(DEVELOP_MODINFO.replace(/ {2}"icon".*\n/, "")),
+      /icon is undefined; it should start with/
     );
   });
 

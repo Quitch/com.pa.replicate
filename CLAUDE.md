@@ -153,6 +153,8 @@ Work happens on `develop`, the default branch. `main` carries releases, tagged
   `Replicate AI`. `develop` has `com.pa.quitch.replicate-ai-dev` and `Replicate AI DEV`,
   so a dev build installs beside the released mod, and Community Mods does not disable
   the folder copy for sharing a published identifier. Do not "fix" that difference.
+- `modinfo.json`'s `icon` is this repository's raw GitHub URL for `images/icon.png` on
+  `main`. `develop` points at its own branch's copy.
 - `.prettierignore` also lists `pa/**/*.json`.
 
 `.gitattributes` export-ignores the tooling, so a release archive holds only what a
@@ -160,8 +162,9 @@ player needs. Add any new dev-only file to that list.
 
 `npm run release:main` (`scripts/release-main.js`) builds every `main` commit from
 `develop`. It takes `main`'s identifier and display name from `develop`'s, without the
-`-dev` and ` DEV` suffixes. Never merge between the two branches by hand, and never
-check `main` out in the live mod folder. To release:
+`-dev` and ` DEV` suffixes, and changes the icon URL's branch from `develop` to
+`main`. Never merge between the two branches by hand, and never check `main` out in
+the live mod folder. To release:
 
 1. On `develop`, a "Prep for release" commit sets `version`, `date`, and `build` (the PA
    build tested against) in `modinfo.json`, and retitles `## Unreleased` in
