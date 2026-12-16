@@ -14,7 +14,8 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "((Recon & Structure - Orbital) | (Recon & Orbital - Structure)) - RadarJammer",
             "compare0": "<",
-            "value0": 1
+            "value0": 1,
+            "boolean": true
           },
           {
             "test_type": "UnitCountInBase",
@@ -61,7 +62,8 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "((Recon & Structure - Orbital) | (Recon & Orbital - Structure)) - RadarJammer",
             "compare0": "<",
-            "value0": 1
+            "value0": 1,
+            "boolean": true
           },
           {
             "test_type": "UnitCountInBase",
@@ -120,7 +122,8 @@
             "test_type": "UnitCountOnPlanet",
             "unit_type_string0": "((Recon & Structure - Orbital) | (Recon & Orbital - Structure)) - RadarJammer",
             "compare0": "<",
-            "value0": 1
+            "value0": 1,
+            "boolean": true
           },
           {
             "test_type": "CanAffordPotentialDrain",
