@@ -74,12 +74,11 @@ describe("Combat Grug", () => {
     );
   });
 
-  it("changes nothing else but its name, description, animation, attachable block, and capture effect", () => {
+  // Players cannot tell it from a Grug: it keeps the Grug's name and description.
+  it("changes nothing else but its animation, attachable block, and capture effect", () => {
     assert.deepEqual(Object.keys(combat).sort(), [
       "attachable",
       "base_spec",
-      "description",
-      "display_name",
       "events",
       "model",
       "unit_types",
