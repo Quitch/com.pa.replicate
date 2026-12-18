@@ -123,10 +123,10 @@ requests and on pushes to `develop` and `main`.
 
 ## JavaScript
 
-The mod ships no scripts. `eslint.config.mjs` keeps its ES5 and Chrome 40 rules for
-`ui/**` in case it gains one: a shipped script must run on Chromium 40 (Coherent UI) as
-well as CEF, with no `let`, arrow functions, template literals, or `class`. Tooling
-under `scripts/` and `test/` is Node and may use current syntax.
+The mod ships no scripts. `eslint.config.mjs` keeps rules for `ui/**` in case it gains
+one: a shipped script runs in PA's CEF (Chromium 150), so it may use ES2026 and nothing
+later, and no top-level `let`, `const` or `class`. Tooling under `scripts/` and `test/` is
+Node and may use current syntax.
 
 ## Testing in game
 
