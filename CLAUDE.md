@@ -42,9 +42,10 @@ is one.
   It also carries an `attachable` block and its own animation tree, which Replicate's
   Grug lacks or gets wrong (see `docs/ai.md`), and a capture effect (see "Unit files").
 - `pa/units/addon/factory_1_ai/`: the AI's factory. It is Replicate's `factory_1`
-  without the repeating Grug order, with a capture effect and the factory's name and
-  description, so players see Replicate's factory. It is a whole copy, not a
-  `base_spec` child, so `test/units.test.js` compares it with Replicate's file.
+  without the repeating Grug order, with an exit side (`rolloff_dirs`, see "Factory" in
+  `docs/ai.md`), a capture effect, and the factory's name and description, so players see
+  Replicate's factory. It is a whole copy, not a `base_spec` child, so
+  `test/units.test.js` compares it with Replicate's file.
 - `pa/units/unit_list.json`: the base game's unit list with this mod's two units added
   (see "Unit list").
 - `test/fixtures/replicate-0.5/`: Replicate's JSON files exactly as Community Mods
