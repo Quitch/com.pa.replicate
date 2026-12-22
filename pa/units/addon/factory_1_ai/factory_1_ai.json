@@ -21,6 +21,7 @@
 
   "buildable_types": "FactoryBuild & Custom5",
   "factory_cooldown_time": 5,
+  "rolloff_dirs": [[0, -1, 0]],
   "factory": {
     "store_units": false,
     "spawn_points": ["bone_root"]
