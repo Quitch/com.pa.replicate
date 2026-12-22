@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- The AI's Grugs no longer get stuck beside a factory on uneven ground
+
 ## v1.0.0 - 2026-12-16
 
 - The AI can play Replicate. It expands with factories, builds defences and radar, and attacks with Grugs

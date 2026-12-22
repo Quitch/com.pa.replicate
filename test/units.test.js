@@ -129,17 +129,21 @@ describe("AI factory", () => {
   const aiFactory = spec(AI_FACTORY);
 
   // Replicate's factory repeats a Grug order from the moment it is complete. Under the
-  // AI that order ran beside the AI's own, so the AI builds a factory without it.
+  // AI that order ran beside the AI's own, so the AI builds a factory without it. It also
+  // names no side for its units to leave by (rolloff_dirs), and on uneven ground some never
+  // left; the AI's factory sends them down its ramp (see "Factory" in docs/ai.md).
   // Players cannot tell it from Replicate's factory: it keeps its name and description.
-  it("is Replicate's factory without the repeating Grug order, with a capture effect", () => {
+  it("is Replicate's factory without the repeating Grug order, with an exit side and a capture effect", () => {
     assert.ok(!inRepo(FACTORY));
     assert.equal(factory.factory.initial_build_spec, GRUG);
     assert.equal(factory.factory.default_build_stance, "Continuous");
     assert.equal(factory.events.captured, undefined);
+    assert.equal(factory.rolloff_dirs, undefined);
     const expected = structuredClone(factory);
     delete expected.factory.initial_build_spec;
     delete expected.factory.default_build_stance;
     expected.events.captured = aiFactory.events.captured;
+    expected.rolloff_dirs = [[0, -1, 0]];
     assert.deepEqual(aiFactory, expected);
   });
 
