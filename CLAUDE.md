@@ -28,7 +28,7 @@ is one.
 
 ## Layout
 
-- `modinfo.json`: context `server`, priority 100, `dependencies` naming Replicate. It has
+- `modinfo.json`: context `server`, priority 100, `dependencies` naming Replicate and Mod Changelogs. It has
   no `scenes`: the mod ships no scripts.
 - `pa/ai/`: the AI's files for the faction: a unit map, fabber builds, and factory
   builds, in files and folders named `replicate`. `scripts/derive-ai.js` writes every
