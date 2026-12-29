@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ## v1.0.1 - 2026-12-22
 
 - The AI's Grugs no longer get stuck beside a factory on uneven ground

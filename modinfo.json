@@ -20,7 +20,7 @@
     "titans",
     "skirmish"
   ],
-  "dependencies": ["pa.mla.unit.replicate"],
+  "dependencies": ["pa.mla.unit.replicate", "com.pa.quitch.mod-changelogs"],
   "context": "server",
   "date": "2026-12-22",
   "build": "124757",
