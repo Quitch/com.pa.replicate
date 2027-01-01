@@ -1,6 +1,5 @@
 import js from "@eslint/js";
 import esX from "eslint-plugin-es-x";
-import lodash from "eslint-plugin-lodash";
 import prettier from "eslint-config-prettier/flat";
 import globals from "globals";
 import { defineConfig } from "eslint/config";
@@ -80,33 +79,6 @@ export default defineConfig([
             "Scene scripts share one global scope: declare the class inside a function.",
         },
       ],
-    },
-  },
-  {
-    // lodash rules for shipped code only: `_` is a PA runtime global that the
-    // Node tooling under scripts/ and test/ does not have.
-    files: ["ui/**/*.js"],
-    plugins: { lodash },
-    extends: ["lodash/v3"],
-    rules: {
-      // Off: each is a style preference over a native equivalent.
-      "lodash/prefer-compact": "off",
-      "lodash/prefer-constant": "off",
-      "lodash/prefer-filter": "off",
-      "lodash/prefer-get": "off",
-      "lodash/prefer-includes": "off",
-      "lodash/prefer-lodash-chain": "off",
-      "lodash/prefer-lodash-method": "off",
-      "lodash/prefer-lodash-typecheck": "off",
-      "lodash/prefer-map": "off",
-      "lodash/prefer-matches": "off",
-      "lodash/prefer-noop": "off",
-      "lodash/prefer-reject": "off",
-      "lodash/prefer-some": "off",
-      "lodash/prefer-startswith": "off",
-      "lodash/prefer-thru": "off",
-      "lodash/prefer-times": "off",
-      "lodash/prefer-wrapper-method": "off",
     },
   },
   {
